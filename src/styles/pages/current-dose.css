@@ -1,0 +1,128 @@
+.dose-card {
+  max-width: 450px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.dose-art {
+  background: radial-gradient(circle,#e7f8f2,transparent 70%);
+  height: 215px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.dose-art .medicine-art {
+  width: 200px;
+  height: 170px;
+}
+
+.dose-art .capsule-model {
+  width: 125px;
+  height: 55px;
+}
+
+.dose-card h2 {
+  font-size: calc(30px - 2pt);
+  line-height: 1.3;
+}
+
+.dose-card>p {
+  font-size: calc(23px - 2pt);
+  margin: 5px 0 24px;
+}
+
+.dose-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: calc(23px - 2pt);
+  font-weight: 700;
+  background: #def5ed;
+  padding: 17px 12px;
+  border-radius: 28px;
+  margin: 0 0 33px;
+}
+
+.dose-time svg {
+  color: #00895b;
+}
+
+.dose-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.success-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  color: #00895d;
+  background: #dff6ec;
+  border-radius: 50%;
+  margin: 30px auto;
+}
+
+@media(max-width:760px) {
+  .page-now {
+    padding-inline: 20px;
+  }
+  .page-now .screen-title {
+    font-size: calc(27px - 2pt);
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .dose-card {
+    background: none;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    max-width: 390px;
+  }
+  .dose-art {
+    height: 188px;
+    margin: 0 auto 10px;
+  }
+  .dose-art .medicine-art {
+    height: 145px;
+    width: 190px;
+  }
+  .dose-card h2 {
+    font-size: calc(29px - 2pt);
+    font-weight: 700;
+  }
+  .dose-card>p {
+    font-size: calc(24px - 2pt);
+    margin: 3px 0 24px;
+  }
+  .dose-time {
+    font-size: calc(24px - 2pt);
+    min-height: 61px;
+    padding: 14px 9px;
+    border-radius: 27px;
+    margin: 0 0 33px;
+  }
+  .dose-buttons {
+    gap: 16px;
+  }
+  .page-now .button {
+    font-size: calc(22px - 2pt);
+  }
+}
+
+@media(max-width:370px) {
+  .dose-time {
+    font-size: calc(22px - 2pt);
+  }
+  .dose-art {
+    height: 164px;
+  }
+  .page-now .screen-title {
+    font-size: calc(25px - 2pt);
+  }
+}

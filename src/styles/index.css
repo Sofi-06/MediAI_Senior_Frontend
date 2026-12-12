@@ -1,0 +1,19 @@
+@import './global.css';
+
+@import './components.css';
+
+@import './layout.css';
+
+@import './pages/home.css';
+
+@import './pages/auth.css';
+
+@import './pages/medicines.css';
+
+@import './pages/current-dose.css';
+
+@import './pages/prescription.css';
+
+@import './pages/takes.css';
+
+@import './pages/profile.css';

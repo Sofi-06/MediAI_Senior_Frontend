@@ -1,0 +1,1080 @@
+.upload-heading {
+  margin-bottom: 27px;
+}
+
+.upload-heading h1 {
+  font-size: calc(36px - 2pt);
+  margin-bottom: 8px;
+}
+
+.upload-heading p {
+  font-size: calc(20px - 2pt);
+  line-height: 1.5;
+}
+
+.upload-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 1030px;
+  align-items: start;
+}
+
+.upload-card {
+  padding: 10px 0 0;
+}
+
+.drop-zone {
+  border: 2px dashed #49ac89;
+  border-radius: 20px;
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  padding: 29px;
+  background: #f6fffb75;
+  text-align: center;
+}
+
+.document-art {
+  width: 190px;
+  height: 190px;
+}
+
+.drop-zone .document-art>circle:first-child {
+  fill: transparent;
+}
+
+.drop-zone>p {
+  font-size: calc(21px - 2pt);
+  line-height: 1.4;
+  margin: 8px 0 25px;
+}
+
+.drop-zone>.button {
+  border-color: #009c66;
+  background: linear-gradient(170deg,#fbfffd,#d9f6ea);
+  color: #006d41;
+  min-height: 52px;
+  font-size: calc(22px - 2pt);
+}
+
+.upload-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #007949;
+  background: none;
+  text-decoration: underline;
+  font-size: calc(20px - 2pt);
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+.privacy-note {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #007748;
+  background: #dcf5eb;
+  border-radius: 16px;
+  padding: 12px 19px;
+  margin-top: 10px;
+}
+
+.privacy-note p {
+  font-size: calc(17px - 2pt);
+  color: #07151c;
+  line-height: 1.3;
+}
+
+.example-link {
+  font-size: 14px;
+  color: #037b4f;
+  background: none;
+  padding: 10px 0;
+  text-decoration: underline;
+}
+
+.upload-card>.example-link {
+  display: block;
+  margin: 5px auto 0;
+}
+
+.flow-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  max-width: 440px;
+  margin: 0 auto;
+  background: linear-gradient(150deg,#fff,#f0faf7);
+  border: 1px solid #dcece9;
+  border-radius: 23px;
+  box-shadow: 0 6px 11px #0c745825;
+  padding: 28px 25px;
+  text-align: center;
+}
+
+.flow-card h2,.flow-card h1 {
+  font-size: calc(33px - 2pt);
+  line-height: 1.18;
+  letter-spacing: -.6px;
+  font-weight: 750;
+}
+
+.flow-card>p {
+  font-size: calc(21px - 2pt);
+  line-height: 1.35;
+  margin: 19px 0 28px;
+}
+
+.flow-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.flow-buttons .button {
+  font-size: calc(21px - 2pt);
+}
+
+.confirm-card {
+  padding: 28px 23px 20px;
+  min-height: 535px;
+  width: 100%;
+}
+
+.confirm-card h2 {
+  font-size: calc(30px - 2pt);
+}
+
+.confirm-medicines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin: 25px 0 34px;
+}
+
+.confirm-medicines>div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: linear-gradient(175deg,#fff,#f0faf6);
+  box-shadow: 0 2px 3px #297c6020;
+  border: 1px solid #e0ede8;
+  border-radius: 20px;
+  min-height: 55px;
+}
+
+.confirm-medicines .medicine-art {
+  width: 32px;
+  height: 36px;
+}
+
+.confirm-medicines .capsule-model {
+  width: 32px;
+  height: 16px;
+}
+
+.confirm-medicines strong {
+  font-family: var(--heading-font);
+  font-size: calc(20px - 2pt);
+  white-space: nowrap;
+}
+
+.confirm-medicines strong span {
+  font-family: var(--body-font);
+  font-weight: 400;
+  font-size: calc(18px - 2pt);
+}
+
+.example-caption {
+  font-size: 11px;
+  color: #618378;
+  margin-top: 10px;
+}
+
+.desktop-confirm .flow-card {
+  max-width: none;
+}
+
+.deleted-card {
+  min-height: 580px;
+}
+
+.trash-art {
+  width: 190px;
+  height: 190px;
+  margin-bottom: 25px;
+}
+
+.deleted-card>p {
+  margin: 28px 0 45px;
+}
+
+.error-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1050px;
+  gap: 25px;
+}
+
+.error-layout>.flow-card {
+  max-width: none;
+  width: 100%;
+  min-height: 640px;
+  padding: 20px 25px 30px;
+}
+
+.error-layout .document-art {
+  width: 210px;
+  height: 210px;
+}
+
+.pharmacy-art {
+  width: 210px;
+  height: 190px;
+}
+
+.error-card h2 {
+  margin-top: 10px;
+}
+
+.error-layout .pharmacy-card>p {
+  font-size: calc(20px - 2pt);
+}
+
+.error-layout .privacy-note {
+  padding: 13px;
+  margin-top: 18px;
+  gap: 10px;
+}
+
+.error-layout .privacy-note p {
+  font-size: calc(16px - 2pt);
+}
+
+.error-layout .flow-buttons {
+  margin-top: auto;
+}
+
+.processing-card {
+  text-align: center;
+  max-width: 430px;
+  margin: 10px auto 0;
+}
+
+.processing-card>img {
+  width: 270px;
+  height: 255px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.processing-card h1 {
+  font-size: calc(35px - 2pt);
+  line-height: 1.2;
+  margin: 20px 0 38px;
+}
+
+.processing-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+  margin: 0 auto;
+  max-width: 360px;
+}
+
+.processing-steps>div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: calc(21px - 2pt);
+  white-space: nowrap;
+}
+
+.processing-steps .check-circle {
+  height: 30px;
+  width: 30px;
+}
+
+.processing-card>small {
+  font-size: 12px;
+  display: block;
+  color: #5b766a;
+  margin-top: 30px;
+  line-height: 1.5;
+}
+
+.spinner {
+  animation: pulse 1.1s infinite;
+}
+
+.camera-mode .sidebar,.camera-mode .bottom-nav,.camera-mode>.waves {
+  display: none!important;
+}
+
+.camera-mode .workspace {
+  margin: 0;
+}
+
+.camera-mode .main-content {
+  padding: 0;
+  max-width: none;
+}
+
+.camera-view {
+  position: relative;
+  min-height: 100svh;
+  max-width: 600px;
+  margin: auto;
+  background: repeating-linear-gradient(2deg,#806d5a 0,#806d5a 9px,#796553 10px,#99806a 13px,#826f5c 16px);
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 25px 30px;
+}
+
+.camera-view>video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #202a23;
+}
+
+.camera-example>video {
+  visibility: hidden;
+}
+
+.camera-top {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.camera-top .icon-button {
+  color: white;
+}
+
+.camera-top .icon-button:hover {
+  background: #ffffff18;
+}
+
+.camera-guide {
+  position: relative;
+  z-index: 1;
+  font-size: calc(19px - 2pt);
+  line-height: 1.3;
+  text-align: center;
+  background: #312d25aa;
+  padding: 11px 20px;
+  border-radius: 15px;
+  margin: 25px 0 22px;
+}
+
+.camera-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: .88;
+  max-height: 59svh;
+  margin: 0 auto;
+}
+
+.camera-frame>i {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  border: 6px solid #fff;
+  border-radius: 8px;
+  z-index: 3;
+}
+
+.camera-frame>i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.camera-frame>i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.camera-frame>i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-right: 0;
+  border-top: 0;
+}
+
+.camera-frame>i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+}
+
+.example-paper {
+  position: absolute;
+  inset: 9px 10px 8px;
+  background: linear-gradient(120deg,#f8f7f5,#d2d1dc);
+  color: #13226c;
+  box-shadow: 2px 8px 12px #0006;
+  transform: rotate(-2deg);
+  padding: 28px 28px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.example-paper strong {
+  font-size: calc(18px - 2pt);
+  text-align: center;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  color: #111f62;
+}
+
+.example-paper p {
+  font-family: 'Segoe Print','Comic Sans MS',cursive;
+  font-size: calc(21px - 2pt);
+  line-height: 1.5;
+  margin: 7px 0;
+}
+
+.example-paper>span {
+  font-size: 11px;
+  text-align: right;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+.camera-demo-label {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  background: #302b238a;
+  font-size: 12px;
+  border-radius: 8px;
+  padding: 7px 12px;
+  margin: 17px 0 0;
+}
+
+.camera-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.gallery-button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #332c2380;
+  color: #fff;
+  padding: 0;
+}
+
+.shutter-button {
+  height: 82px;
+  width: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(150deg,#00a679,#006447);
+  border: 5px solid white;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: 0 2px 4px #0004;
+}
+
+.shutter-button svg {
+  fill: white;
+}
+
+.shutter-button svg circle {
+  fill: #00875d;
+  stroke: #00875d;
+}
+
+.camera-controls>span {
+  width: 50px;
+}
+
+.torch-on {
+  background: #b3a12670;
+}
+
+@media(max-width:1250px) and (min-width:761px) {
+  .upload-layout {
+    gap: 20px;
+  }
+  .upload-heading h1 {
+    font-size: calc(32px - 2pt);
+  }
+  .upload-heading p {
+    font-size: calc(18px - 2pt);
+  }
+  .drop-zone {
+    padding: 23px;
+    min-height: 455px;
+  }
+  .drop-zone>p {
+    font-size: calc(20px - 2pt);
+  }
+  .confirm-card {
+    padding: 25px 17px 20px;
+    min-height: 500px;
+  }
+  .confirm-card h2 {
+    font-size: calc(27px - 2pt);
+  }
+  .confirm-medicines strong {
+    font-size: calc(18px - 2pt);
+  }
+  .confirm-medicines strong span {
+    font-size: calc(16px - 2pt);
+  }
+  .confirm-medicines>div {
+    padding: 7px 9px;
+    gap: 7px;
+  }
+  .flow-buttons .button {
+    font-size: calc(19px - 2pt);
+    padding-inline: 16px;
+  }
+  .error-layout .flow-card {
+    padding-inline: 20px;
+  }
+  .error-layout h2 {
+    font-size: calc(31px - 2pt);
+  }
+  .error-layout .flow-card>p {
+    font-size: calc(19px - 2pt);
+  }
+}
+
+@media(max-width:1020px) and (min-width:761px) {
+  .upload-layout {
+    gap: 16px;
+  }
+  .drop-zone {
+    padding: 20px 15px;
+    min-height: 420px;
+  }
+  .drop-zone>p {
+    font-size: calc(18px - 2pt);
+  }
+  .drop-zone>.button {
+    font-size: calc(19px - 2pt);
+  }
+  .document-art {
+    width: 150px;
+    height: 150px;
+  }
+  .confirm-card {
+    padding: 23px 14px;
+    min-height: 465px;
+  }
+  .confirm-card h2 {
+    font-size: calc(25px - 2pt);
+  }
+  .confirm-medicines>div {
+    padding: 5px 7px;
+    gap: 5px;
+    min-height: 48px;
+    border-radius: 15px;
+  }
+  .confirm-medicines strong {
+    font-size: calc(16px - 2pt);
+  }
+  .confirm-medicines strong span {
+    font-size: 14px;
+  }
+  .confirm-medicines .medicine-art {
+    width: 25px;
+  }
+  .confirm-medicines .capsule-model {
+    width: 25px;
+    height: 13px;
+  }
+  .flow-buttons .button {
+    font-size: calc(17px - 2pt);
+    gap: 8px;
+    padding: 11px 12px;
+  }
+  .privacy-note {
+    padding: 12px;
+  }
+  .privacy-note p {
+    font-size: 15px;
+  }
+  .error-layout {
+    gap: 18px;
+  }
+  .error-layout .flow-card {
+    padding-inline: 16px;
+    min-height: 570px;
+  }
+  .error-layout h2 {
+    font-size: calc(28px - 2pt);
+  }
+  .error-layout .flow-card>p {
+    font-size: calc(18px - 2pt);
+  }
+  .error-layout .document-art {
+    width: 170px;
+    height: 170px;
+  }
+  .pharmacy-art {
+    width: 170px;
+    height: 160px;
+  }
+  .error-layout .privacy-note p {
+    font-size: 13px;
+  }
+}
+
+@media(max-width:760px) {
+  .page-upload {
+    padding: 65px 20px 45px;
+  }
+  .view-upload .bottom-nav {
+    display: none;
+  }
+  .view-upload>.waves {
+    bottom: 0;
+    height: 115px;
+  }
+  .upload-heading h1 {
+    font-size: calc(31px - 2pt);
+    margin: 28px 0 13px;
+  }
+  .upload-heading p {
+    font-size: calc(18px - 2pt);
+    line-height: 1.5;
+  }
+  .upload-layout {
+    display: block;
+  }
+  .upload-card {
+    padding-top: 0;
+  }
+  .drop-zone {
+    min-height: 450px;
+    padding: 26px 25px;
+  }
+  .drop-zone .document-art {
+    height: 190px;
+    width: 190px;
+  }
+  .drop-zone>p {
+    font-size: calc(21px - 2pt);
+  }
+  .drop-zone>.button {
+    font-size: calc(22px - 2pt);
+  }
+  .privacy-note p {
+    font-size: calc(17px - 2pt);
+  }
+  .flow-mode .main-content {
+    padding: 90px 20px 48px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    max-width: 460px;
+  }
+  .flow-card {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+    max-width: 390px;
+  }
+  .flow-card h1,.flow-card h2 {
+    font-size: calc(34px - 2pt);
+    letter-spacing: -.8px;
+    line-height: 1.18;
+  }
+  .flow-card>p {
+    font-size: calc(23px - 2pt);
+    line-height: 1.35;
+    margin-top: 32px;
+  }
+  .flow-card .flow-buttons {
+    gap: 20px;
+  }
+  .flow-card .flow-buttons .button {
+    font-size: calc(22px - 2pt);
+  }
+  .confirm-card {
+    min-height: 0;
+    padding-top: 54px;
+    text-align: center;
+  }
+  .confirm-card h2 {
+    font-size: calc(28px - 2pt);
+    line-height: 1.2;
+    white-space: nowrap;
+    letter-spacing: -1px;
+  }
+  .confirm-medicines {
+    margin-top: 37px;
+    gap: 14px;
+  }
+  .confirm-medicines>div {
+    min-height: 66px;
+    padding: 10px 14px;
+    border-radius: 23px;
+    gap: 14px;
+  }
+  .confirm-medicines .medicine-art {
+    width: 40px;
+    height: 40px;
+  }
+  .confirm-medicines .capsule-model {
+    width: 36px;
+    height: 19px;
+  }
+  .confirm-medicines strong {
+    font-size: calc(21px - 2pt);
+    letter-spacing: -.5px;
+  }
+  .confirm-medicines strong span {
+    font-size: calc(19px - 2pt);
+    letter-spacing: -.3px;
+  }
+  .confirm-card .flow-buttons {
+    margin-top: auto;
+    padding-top: 28px;
+  }
+  .example-caption {
+    font-size: 10px;
+    color: #658c7d;
+    margin-top: 15px;
+  }
+  .deleted-card {
+    min-height: 0;
+    padding-top: 23px;
+  }
+  .trash-art {
+    width: 213px;
+    height: 213px;
+    margin-bottom: 24px;
+  }
+  .deleted-card h1 {
+    font-size: calc(37px - 2pt);
+  }
+  .deleted-card>p {
+    margin-top: 33px;
+    font-size: calc(23px - 2pt);
+    line-height: 1.35;
+    max-width: 320px;
+  }
+  .deleted-card .flow-buttons {
+    padding-top: 35px;
+  }
+  .error-layout {
+    display: flex;
+    flex: 1;
+    max-width: 390px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .error-layout>.flow-card {
+    padding: 10px 0 0;
+    border: 0;
+    background: none;
+    min-height: 0;
+  }
+  .error-layout>.inactive-error {
+    display: none;
+  }
+  .error-layout .document-art {
+    width: 220px;
+    height: 220px;
+    margin: 0 0 28px;
+  }
+  .error-layout h2 {
+    font-size: calc(36px - 2pt);
+  }
+  .error-layout .flow-card>p {
+    font-size: calc(23px - 2pt);
+    line-height: 1.35;
+    max-width: 330px;
+    margin-top: 30px;
+  }
+  .error-layout .pharmacy-art {
+    width: 238px;
+    height: 210px;
+    margin-bottom: 18px;
+  }
+  .error-layout .pharmacy-card>p {
+    font-size: calc(22px - 2pt);
+    line-height: 1.35;
+    margin-top: 18px;
+  }
+  .pharmacy-card>p>span {
+    display: block;
+    margin-top: 23px;
+  }
+  .error-layout .flow-buttons {
+    gap: 16px;
+    padding-top: 25px;
+  }
+  .error-layout .flow-buttons .button {
+    font-size: calc(22px - 2pt);
+  }
+  .error-layout .mobile-only.button {
+    display: flex!important;
+  }
+  .processing-card {
+    margin: 20px auto 0;
+  }
+  .processing-card>img {
+    width: 270px;
+    height: 255px;
+  }
+  .processing-card h1 {
+    font-size: calc(35px - 2pt);
+    line-height: 1.15;
+    margin: 30px 0 40px;
+  }
+  .processing-steps {
+    gap: 22px;
+    max-width: 350px;
+  }
+  .processing-steps>div {
+    gap: 15px;
+    font-size: calc(20px - 2pt);
+  }
+  .processing-steps .check-circle {
+    height: 30px;
+    width: 30px;
+  }
+  .view-upload .toast {
+    bottom: 20px;
+  }
+  .camera-mode .main-content {
+    padding: 0;
+    max-width: none;
+  }
+  .camera-view {
+    min-height: 100svh;
+    max-width: none;
+    padding: 20px 24px 28px;
+  }
+  .camera-guide {
+    font-size: calc(19px - 2pt);
+    margin-top: 34px;
+    margin-bottom: 26px;
+    padding: 11px 20px;
+  }
+  .camera-frame {
+    aspect-ratio: .86;
+    max-height: 57svh;
+  }
+  .example-paper {
+    padding: 28px 23px 20px;
+  }
+  .example-paper strong {
+    font-size: calc(18px - 2pt);
+    margin-bottom: 20px;
+  }
+  .example-paper p {
+    font-size: calc(21px - 2pt);
+    line-height: 1.5;
+  }
+  .camera-controls {
+    padding-top: 26px;
+  }
+  .shutter-button {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+@media(max-width:370px) {
+  .flow-mode .main-content {
+    padding-inline: 17px;
+    padding-top: 70px;
+  }
+  .flow-card h1,.flow-card h2 {
+    font-size: calc(31px - 2pt);
+  }
+  .flow-card>p {
+    font-size: calc(21px - 2pt);
+  }
+  .confirm-card h2 {
+    font-size: calc(25px - 2pt);
+  }
+  .confirm-medicines>div {
+    padding: 8px 11px;
+    gap: 10px;
+    min-height: 60px;
+  }
+  .confirm-medicines strong {
+    font-size: calc(19px - 2pt);
+  }
+  .confirm-medicines strong span {
+    font-size: calc(17px - 2pt);
+  }
+  .confirm-medicines .medicine-art {
+    width: 35px;
+  }
+  .flow-card .flow-buttons .button {
+    font-size: calc(20px - 2pt);
+  }
+  .error-layout h2 {
+    font-size: calc(32px - 2pt);
+  }
+  .error-layout .flow-card>p {
+    font-size: calc(21px - 2pt);
+  }
+  .error-layout .document-art {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 23px;
+  }
+  .error-layout .pharmacy-art {
+    width: 210px;
+    height: 180px;
+  }
+  .deleted-card>p {
+    font-size: calc(21px - 2pt);
+  }
+  .processing-card>img {
+    width: 240px;
+    height: 225px;
+  }
+  .processing-card h1 {
+    font-size: calc(32px - 2pt);
+  }
+  .processing-steps>div {
+    font-size: calc(18px - 2pt);
+    gap: 12px;
+  }
+  .camera-view {
+    padding: 17px 20px 25px;
+  }
+  .camera-guide {
+    font-size: calc(17px - 2pt);
+    margin-top: 27px;
+    margin-bottom: 22px;
+  }
+  .example-paper {
+    padding: 20px;
+  }
+  .example-paper strong {
+    font-size: calc(16px - 2pt);
+  }
+  .example-paper p {
+    font-size: calc(18px - 2pt);
+  }
+}
+
+@media(max-height:740px) and (max-width:760px) {
+  .flow-mode .main-content {
+    padding-top: 69px;
+    padding-bottom: 30px;
+  }
+  .confirm-card {
+    padding-top: 25px;
+  }
+  .confirm-medicines {
+    margin-top: 27px;
+  }
+  .error-layout .document-art {
+    width: 175px;
+    height: 175px;
+    margin-bottom: 20px;
+  }
+  .error-layout .pharmacy-art {
+    width: 185px;
+    height: 160px;
+  }
+  .error-layout .flow-card>p {
+    margin-top: 22px;
+    font-size: calc(20px - 2pt);
+  }
+  .deleted-card .trash-art {
+    width: 165px;
+    height: 165px;
+    margin-bottom: 16px;
+  }
+  .deleted-card>p {
+    margin-top: 25px;
+    font-size: calc(21px - 2pt);
+  }
+  .processing-card {
+    margin-top: 0;
+  }
+  .processing-card>img {
+    height: 210px;
+    width: 225px;
+  }
+  .processing-card h1 {
+    margin-top: 20px;
+    margin-bottom: 28px;
+  }
+  .camera-mode .main-content {
+    padding: 0;
+  }
+  .camera-guide {
+    margin: 12px 0 17px;
+  }
+  .camera-frame {
+    max-height: 53svh;
+  }
+  .example-paper {
+    padding: 20px;
+  }
+  .example-paper strong {
+    margin-bottom: 9px;
+    font-size: calc(16px - 2pt);
+  }
+  .example-paper p {
+    font-size: calc(17px - 2pt);
+    line-height: 1.4;
+  }
+  .camera-demo-label {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+  .shutter-button {
+    width: 72px;
+    height: 72px;
+  }
+  .camera-controls {
+    padding-top: 18px;
+  }
+}

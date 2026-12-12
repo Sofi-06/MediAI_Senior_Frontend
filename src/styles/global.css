@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;650;700;750&display=swap');
+
+:root {
+  --body-font: 'Roboto',Arial,sans-serif;
+  --heading-font: 'Roboto',Arial,sans-serif;
+  --ink: #080e1e;
+  --green: #008c5c;
+  font-family: var(--body-font);
+  color: var(--ink);
+  background: #f5fcf9;
+  font-size: calc(16px - 2pt);
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s,box-shadow .15s;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible {
+  outline: 3px solid #00895b;
+  outline-offset: 4px;
+}
+
+h1,h2,h3,p {
+  margin: 0;
+}
+
+h1,h2,h3 {
+  font-family: var(--heading-font);
+  font-weight: 700;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+button img {
+  pointer-events: none;
+}
+
+::selection {
+  background: #b7ebd9;
+}
+
+input {
+  min-width: 0;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation: none!important;
+    transition: none!important;
+    scroll-behavior: auto!important;
+  }
+}
