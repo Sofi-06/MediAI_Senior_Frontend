@@ -1,1 +1,1 @@
-# MediIA_Senior_Frontend
+# MedIA_Senior_Frontend
