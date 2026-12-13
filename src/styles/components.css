@@ -25,7 +25,7 @@
   padding: 7px 0;
   color: #007847;
   font-weight: 600;
-  font-size: calc(16px - 2pt);
+  font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .medicine-row {
@@ -93,7 +93,7 @@
 .medicine-name strong {
   font-family: var(--heading-font);
   display: block;
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 700;
   line-height: 1.2;
 }
@@ -107,7 +107,7 @@
   align-items: center;
   gap: 8px;
   white-space: nowrap;
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 700;
   background: #e0f5ee;
   border-radius: 30px;
@@ -123,7 +123,7 @@
 }
 
 .screen-title {
-  font-size: calc(34px - 2pt);
+  font-size: calc((34px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.3;
   margin-bottom: 31px;
   font-weight: 750;
@@ -141,7 +141,7 @@
   border-radius: 32px;
   font-family: var(--heading-font);
   font-weight: 650;
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.25;
 }
 
@@ -195,7 +195,7 @@
   border-radius: 30px;
   min-height: 49px;
   flex: 1;
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 600;
 }
 
@@ -235,12 +235,12 @@
 }
 
 .empty-state h2 {
-  font-size: calc(22px - 2pt);
+  font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   margin: 20px 0 12px;
 }
 
 .empty-state p {
-  font-size: calc(17px - 2pt);
+  font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
 }
 
 @keyframes pulse {
@@ -263,7 +263,7 @@
   padding: 17px 20px;
   box-shadow: 0 5px 25px #005c3c25;
   z-index: 100;
-  font-size: calc(17px - 2pt);
+  font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.5;
   display: flex;
   align-items: center;
@@ -300,13 +300,13 @@
 }
 
 .modal h2 {
-  font-size: calc(29px - 2pt);
+  font-size: calc((29px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.2;
   margin: 5px 23px 22px 0;
 }
 
 .modal p {
-  font-size: calc(19px - 2pt);
+  font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.5;
   margin: 15px 0 26px;
 }
@@ -322,7 +322,7 @@
 }
 
 .modal .button {
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   margin-top: 20px;
 }
 
@@ -330,7 +330,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: calc(19px - 2pt);
+  font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .form-label input {
@@ -350,10 +350,10 @@
 
 @media(max-width:1250px) and (min-width:761px) {
   .medicine-name strong {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   }
   .time-chip {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
     gap: 6px;
     padding: 8px 12px;
   }
@@ -379,10 +379,10 @@
     gap: 9px;
   }
   .medicine-name strong {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   }
   .time-chip {
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
     padding: 7px 9px;
   }
   .time-chip svg {
@@ -405,7 +405,7 @@
   }
   .screen-title {
     text-align: center;
-    font-size: calc(28px - 2pt);
+    font-size: calc((28px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.2;
     letter-spacing: -.7px;
     margin: 55px 0 31px;
@@ -415,7 +415,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
     font-weight: 700;
     margin-top: 4px;
     white-space: nowrap;
@@ -428,7 +428,7 @@
     padding: 13px 17px;
     border-radius: 32px;
     gap: 11px;
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
   }
   .button>svg {
     width: 27px;
@@ -440,20 +440,20 @@
   }
   .segmented button {
     min-height: 49px;
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   }
   .check-circle {
     width: 35px;
     height: 35px;
   }
   .toast {
-    bottom: 99px;
+    bottom: calc(108px + env(safe-area-inset-bottom,0px));
     left: 14px;
     right: 14px;
     transform: none;
     width: auto;
     max-width: none;
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
     padding: 15px;
   }
   .toast>button {
@@ -463,10 +463,10 @@
 
 @media(max-width:370px) {
   .screen-title {
-    font-size: calc(26px - 2pt);
+    font-size: calc((26px - 2pt) * var(--a11y-text-scale,1));
   }
   .mobile-medicine-time {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .check-circle {
     width: 31px;
@@ -500,14 +500,14 @@
 }
 
 .detail-page-heading h1 {
-  font-size: calc(42px - 2pt);
+  font-size: calc((42px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 750;
   line-height: 1.15;
   letter-spacing: -1px;
 }
 
 .detail-page-heading p {
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.45;
   margin-top: 7px;
 }
@@ -545,7 +545,7 @@
   background: #e3f5ef;
   border-radius: 18px;
   padding: 5px 14px 5px 6px;
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   min-height: 53px;
 }
 
@@ -600,7 +600,7 @@
   padding: 13px 10px;
   text-align: left;
   border-radius: 10px;
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .account-dropdown>button:hover {
@@ -613,10 +613,10 @@
 
 @media(min-width:761px) and (max-width:1350px) {
   .detail-page-heading h1 {
-    font-size: calc(36px - 2pt);
+    font-size: calc((36px - 2pt) * var(--a11y-text-scale,1));
   }
   .detail-page-heading p {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   }
   .heading-symbol {
     width: 63px;
@@ -626,7 +626,7 @@
     gap: 12px;
   }
   .account-trigger {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     gap: 9px;
   }
   .account-avatar {
@@ -667,12 +667,12 @@
     height: 34px;
   }
   .detail-page-heading h1 {
-    font-size: calc(32px - 2pt);
+    font-size: calc((32px - 2pt) * var(--a11y-text-scale,1));
     letter-spacing: -.8px;
     line-height: 1.1;
   }
   .detail-page-heading p {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.4;
     margin-top: 7px;
     max-width: 265px;
@@ -701,10 +701,10 @@
 
 @media(max-width:370px) {
   .detail-page-heading h1 {
-    font-size: calc(30px - 2pt);
+    font-size: calc((30px - 2pt) * var(--a11y-text-scale,1));
   }
   .detail-page-heading p {
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
   }
   .heading-symbol {
     width: 48px;

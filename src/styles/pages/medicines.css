@@ -18,7 +18,7 @@
 
 .full-medicine-list .medicine-dose {
   display: block;
-  font-size: calc(19px - 2pt);
+  font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   margin-top: 5px;
 }
 
@@ -44,11 +44,11 @@
     height: 75px;
   }
   .full-medicine-list .medicine-name strong {
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.15;
   }
   .full-medicine-list .medicine-dose {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.2;
     margin-top: 4px;
   }
@@ -72,9 +72,9 @@
     min-height: 106px;
   }
   .full-medicine-list .medicine-name strong {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
   .full-medicine-list .medicine-dose {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
 }

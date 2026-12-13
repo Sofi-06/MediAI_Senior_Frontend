@@ -27,17 +27,17 @@
 
 .take-row strong,.history-row strong {
   font-family: var(--heading-font);
-  font-size: calc(22px - 2pt);
+  font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 700;
 }
 
 .take-row>div>span {
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 700;
 }
 
 .history-row>div>span {
-  font-size: calc(16px - 2pt);
+  font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .take-history {
@@ -47,7 +47,7 @@
 
 @media(max-width:760px) {
   .page-takes .screen-title {
-    font-size: calc(29px - 2pt);
+    font-size: calc((29px - 2pt) * var(--a11y-text-scale,1));
     margin-bottom: 25px;
   }
   .takes-card {
@@ -59,11 +59,11 @@
     min-height: 94px;
   }
   .take-row strong {
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.1;
   }
   .take-row>div>span {
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
     margin-top: 2px;
     line-height: 1.1;
   }
@@ -77,10 +77,10 @@
     width: 27px;
   }
   .history-row strong {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
   .history-row>div>span {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   }
 }
 
@@ -90,10 +90,10 @@
     padding: 18px 13px;
   }
   .take-row strong {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .take-row>div>span {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .take-history {
     width: 25px;
@@ -110,12 +110,12 @@
 }
 
 .history-context h2 {
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.3;
 }
 
 .history-context .text-button {
-  font-size: calc(16px - 2pt);
+  font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   flex-shrink: 0;
 }
 
@@ -125,10 +125,10 @@
     gap: 10px;
   }
   .history-context h2 {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
   .history-context .text-button {
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
   }
 }
 
@@ -192,13 +192,13 @@
 }
 
 .next-dose-banner h2 {
-  font-size: calc(28px - 2pt);
+  font-size: calc((28px - 2pt) * var(--a11y-text-scale,1));
   letter-spacing: -.7px;
   line-height: 1.2;
 }
 
 .next-dose-banner p {
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.4;
   margin-top: 8px;
   color: #3d4e4a;
@@ -207,7 +207,7 @@
 .next-dose-banner>.button {
   width: auto;
   margin-left: auto;
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   gap: 9px;
   white-space: nowrap;
   padding: 16px 20px;
@@ -223,7 +223,7 @@
 }
 
 .takes-list-heading>h2 {
-  font-size: calc(30px - 2pt);
+  font-size: calc((30px - 2pt) * var(--a11y-text-scale,1));
   letter-spacing: -.5px;
 }
 
@@ -238,7 +238,7 @@
 }
 
 .takes-list-heading .segmented button {
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   min-height: 42px;
 }
 
@@ -249,7 +249,7 @@
   gap: 18px;
   margin-bottom: 16px;
   color: #5a7568;
-  font-size: 15px;
+  font-size: calc(15px * var(--a11y-text-scale,1));
 }
 
 .today-progress>div {
@@ -307,13 +307,13 @@
 }
 
 .today-dose-name h3 {
-  font-size: calc(22px - 2pt);
+  font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.2;
   letter-spacing: -.4px;
 }
 
 .today-dose-name p {
-  font-size: calc(17px - 2pt);
+  font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.4;
   margin-top: 7px;
   white-space: nowrap;
@@ -327,7 +327,7 @@
   background: #e7f7ee;
   border-radius: 20px;
   padding: 12px 8px;
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 700;
   white-space: nowrap;
 }
@@ -346,7 +346,7 @@
 }
 
 .today-dose-actions>.button {
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   padding: 11px 10px;
   min-height: 48px;
   gap: 7px;
@@ -414,19 +414,19 @@
 }
 
 .takes-summary-card h2 {
-  font-size: calc(27px - 2pt);
+  font-size: calc((27px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.15;
   letter-spacing: -.6px;
 }
 
 .takes-summary-card p,.takes-help-card>p {
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.4;
   margin: 13px 0 21px;
 }
 
 .takes-summary-card>.button {
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   min-height: 48px;
   justify-content: space-between;
   padding-inline: 20px;
@@ -437,7 +437,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: calc(23px - 2pt);
+  font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.25;
   letter-spacing: -.4px;
 }
@@ -457,7 +457,7 @@
 .takes-help-card>.button {
   min-height: 49px;
   border: 0;
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   background: #d4f1e4;
 }
 
@@ -479,7 +479,7 @@
 }
 
 .history-ranges>button {
-  font-size: calc(17px - 2pt);
+  font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   white-space: nowrap;
   padding: 10px 13px;
   border-radius: 12px;
@@ -512,7 +512,7 @@
   background: none;
   color: #224436;
   width: 100%;
-  font-size: calc(16px - 2pt);
+  font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   font-family: inherit;
   min-width: 0;
   padding: 0 3px;
@@ -535,12 +535,12 @@
   border-radius: 8px;
   padding: 5px 8px;
   color: #37765b;
-  font-size: 13px;
+  font-size: calc(13px * var(--a11y-text-scale,1));
   font-weight: 600;
 }
 
 .history-demo-note>p {
-  font-size: 14px;
+  font-size: calc(14px * var(--a11y-text-scale,1));
   color: #6a7c72;
 }
 
@@ -585,12 +585,12 @@
 }
 
 .history-statistics strong {
-  font-size: calc(25px - 2pt);
+  font-size: calc((25px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.15;
 }
 
 .history-statistics>div>span:last-child {
-  font-size: 13px;
+  font-size: calc(13px * var(--a11y-text-scale,1));
   color: #6b8073;
 }
 
@@ -604,14 +604,14 @@
   align-items: center;
   gap: 12px;
   text-transform: capitalize;
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   color: #304b3e;
   margin: 0 3px 10px;
 }
 
 .history-day>h3>span {
   text-transform: none;
-  font-size: 13px;
+  font-size: calc(13px * var(--a11y-text-scale,1));
   font-weight: 400;
   color: #698573;
   white-space: nowrap;
@@ -657,17 +657,17 @@
 }
 
 .history-entry-info strong {
-  font-size: calc(19px - 2pt);
+  font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.2;
 }
 
 .history-entry-info>span {
-  font-size: 14px;
+  font-size: calc(14px * var(--a11y-text-scale,1));
   color: #566c5f;
 }
 
 .history-entry-info>small {
-  font-size: 12px;
+  font-size: calc(12px * var(--a11y-text-scale,1));
   color: #789081;
   line-height: 1.5;
 }
@@ -682,13 +682,13 @@
 }
 
 .history-entry-time>span {
-  font-size: calc(16px - 2pt);
+  font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 600;
   white-space: nowrap;
 }
 
 .history-entry-time>small {
-  font-size: 12px;
+  font-size: calc(12px * var(--a11y-text-scale,1));
   font-weight: 600;
   color: #168056;
   background: #e7f5ec;
@@ -716,7 +716,7 @@
   background: #e7f5ed;
   border: 1px solid #d0e5d8;
   border-radius: 14px;
-  font-size: calc(17px - 2pt);
+  font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   color: #136d49;
 }
 
@@ -730,13 +730,13 @@
 }
 
 .history-empty h3 {
-  font-size: calc(23px - 2pt);
+  font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
   color: #244936;
   margin: 17px 0 13px;
 }
 
 .history-empty p {
-  font-size: calc(17px - 2pt);
+  font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.5;
 }
 
@@ -758,22 +758,22 @@
     height: 77px;
   }
   .today-dose-name h3 {
-    font-size: calc(25px - 2pt);
+    font-size: calc((25px - 2pt) * var(--a11y-text-scale,1));
   }
   .today-dose-name p {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .today-dose-time {
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   }
   .today-dose-actions>.button {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .takes-summary-card h2 {
-    font-size: calc(30px - 2pt);
+    font-size: calc((30px - 2pt) * var(--a11y-text-scale,1));
   }
   .takes-help-card h2 {
-    font-size: calc(26px - 2pt);
+    font-size: calc((26px - 2pt) * var(--a11y-text-scale,1));
   }
 }
 
@@ -796,13 +796,13 @@
     height: 37px;
   }
   .next-dose-banner h2 {
-    font-size: calc(25px - 2pt);
+    font-size: calc((25px - 2pt) * var(--a11y-text-scale,1));
   }
   .next-dose-banner p {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   }
   .next-dose-banner>.button {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     min-height: 46px;
     padding: 12px 18px;
   }
@@ -815,29 +815,29 @@
     grid-column: 2 / -1;
   }
   .today-dose-actions>.button {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   }
   .today-dose-name h3 {
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   }
   .today-dose-name p {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   }
   .takes-summary-card,.takes-help-card {
     padding: 21px 17px;
   }
   .takes-summary-card h2 {
-    font-size: calc(24px - 2pt);
+    font-size: calc((24px - 2pt) * var(--a11y-text-scale,1));
   }
   .takes-summary-card p,.takes-help-card>p {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
   .takes-help-card h2 {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
     gap: 7px;
   }
   .takes-list-heading>h2 {
-    font-size: calc(26px - 2pt);
+    font-size: calc((26px - 2pt) * var(--a11y-text-scale,1));
   }
   .takes-list-heading .segmented {
     width: 210px;
@@ -862,7 +862,7 @@
     grid-row: auto;
   }
   .history-statistics strong {
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
   }
 }
 
@@ -894,10 +894,10 @@
     flex-wrap: nowrap;
   }
   .next-dose-banner>.button {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   }
   .next-dose-banner h2 {
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
   }
   .takes-list-heading .segmented {
     width: 230px;
@@ -919,7 +919,7 @@
 
 @media(max-width:760px) {
   .page-takes {
-    padding: 66px 17px 112px;
+    padding: 66px 17px calc(116px + env(safe-area-inset-bottom,0px));
   }
   .takes-layout {
     display: flex;
@@ -960,18 +960,18 @@
     top: 14px;
   }
   .next-dose-banner h2 {
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
     letter-spacing: -.6px;
   }
   .next-dose-banner p {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.4;
     margin-top: 5px;
   }
   .next-dose-banner>.button {
     grid-column: 1 / -1;
     width: 100%;
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     border-radius: 18px;
     min-height: 46px;
     padding: 11px 15px;
@@ -983,7 +983,7 @@
     gap: 15px;
   }
   .takes-list-heading>h2 {
-    font-size: calc(26px - 2pt);
+    font-size: calc((26px - 2pt) * var(--a11y-text-scale,1));
   }
   .takes-list-heading .segmented {
     width: 100%;
@@ -991,12 +991,12 @@
     border-radius: 25px;
   }
   .takes-list-heading .segmented>button {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
     min-height: 42px;
     border-radius: 22px;
   }
   .today-progress {
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
     margin: 3px 2px 15px;
   }
   .today-progress>div {
@@ -1026,17 +1026,17 @@
     height: 22px;
   }
   .today-dose-name h3 {
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
     letter-spacing: -.4px;
   }
   .today-dose-name p {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
     margin-top: 4px;
     line-height: 1.3;
   }
   .today-dose-time {
     grid-column: 2;
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     justify-content: flex-start;
     background: none;
     padding: 0;
@@ -1053,7 +1053,7 @@
     gap: 10px;
   }
   .today-dose-actions>.button {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     border-radius: 15px;
     min-height: 44px;
     padding: 10px 14px;
@@ -1086,17 +1086,17 @@
     margin: 0 auto 13px;
   }
   .takes-summary-card h2 {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.2;
     letter-spacing: -.5px;
   }
   .takes-summary-card p,.takes-help-card>p {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.45;
     margin: 9px 0 17px;
   }
   .takes-summary-card>.button,.takes-help-card>.button {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
     padding: 10px;
     min-height: 42px;
     border-radius: 16px;
@@ -1112,7 +1112,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.2;
   }
   .takes-help-card h2>span {
@@ -1139,7 +1139,7 @@
   }
   .history-ranges>button {
     flex: 1;
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     min-height: 41px;
     padding: 9px 12px;
     border-radius: 11px;
@@ -1151,18 +1151,18 @@
     gap: 9px;
   }
   .medicine-filter select {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   }
   .history-demo-note {
     gap: 7px;
     margin-bottom: 17px;
   }
   .history-demo-note>span {
-    font-size: 12px;
+    font-size: calc(12px * var(--a11y-text-scale,1));
     padding: 5px 7px;
   }
   .history-demo-note>p {
-    font-size: 12px;
+    font-size: calc(12px * var(--a11y-text-scale,1));
     line-height: 1.5;
   }
   .history-statistics {
@@ -1183,21 +1183,21 @@
     border-radius: 9px;
   }
   .history-statistics strong {
-    font-size: calc(25px - 2pt);
+    font-size: calc((25px - 2pt) * var(--a11y-text-scale,1));
   }
   .history-statistics>div>span:last-child {
-    font-size: 13px;
+    font-size: calc(13px * var(--a11y-text-scale,1));
   }
   .history-day {
     margin-bottom: 21px;
   }
   .history-day>h3 {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
     margin: 0 1px 10px;
     gap: 10px;
   }
   .history-day>h3>span {
-    font-size: 12px;
+    font-size: calc(12px * var(--a11y-text-scale,1));
   }
   .history-day-list {
     border-radius: 17px;
@@ -1215,34 +1215,34 @@
     height: 18px;
   }
   .history-entry-info strong {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.2;
     letter-spacing: -.3px;
   }
   .history-entry-info>span {
-    font-size: 13px;
+    font-size: calc(13px * var(--a11y-text-scale,1));
     line-height: 1.3;
   }
   .history-entry-info>small {
-    font-size: 12px;
+    font-size: calc(12px * var(--a11y-text-scale,1));
     max-width: 160px;
   }
   .history-entry-time {
     gap: 8px;
   }
   .history-entry-time>span {
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
   }
   .history-entry-time>small {
-    font-size: 12px;
+    font-size: calc(12px * var(--a11y-text-scale,1));
     padding: 4px 6px;
   }
   .history-load-more {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     min-height: 45px;
   }
   .medicine-filter select {
-    font-size: 16px;
+    font-size: calc(16px * var(--a11y-text-scale,1));
   }
 }
 
@@ -1252,23 +1252,23 @@
     gap: 12px;
   }
   .next-dose-banner h2 {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
   .next-dose-banner p {
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
   }
   .today-dose-card {
     padding: 15px;
     gap: 7px 12px;
   }
   .today-dose-name h3 {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
   .today-dose-name p {
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
   }
   .today-dose-actions>.button {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   }
   .takes-side-column {
     grid-template-columns: 1fr;
@@ -1293,25 +1293,25 @@
     gap: 7px;
   }
   .history-entry-info strong {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   }
   .history-entry-info>span {
-    font-size: 12px;
+    font-size: calc(12px * var(--a11y-text-scale,1));
   }
   .history-entry-info>small {
-    font-size: 11px;
+    font-size: calc(11px * var(--a11y-text-scale,1));
     max-width: 140px;
   }
   .history-entry-time>span {
-    font-size: 14px;
+    font-size: calc(14px * var(--a11y-text-scale,1));
   }
   .history-entry-time>small {
-    font-size: 11px;
+    font-size: calc(11px * var(--a11y-text-scale,1));
   }
   .history-day>h3 {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   }
   .history-day>h3>span {
-    font-size: 11px;
+    font-size: calc(11px * var(--a11y-text-scale,1));
   }
 }

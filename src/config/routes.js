@@ -6,6 +6,8 @@ export const paths = {
   medicines: '/medicamentos',
   now: '/ahora',
   upload: '/leer-formula',
-  login: '/iniciar-sesion'
+  login: '/iniciar-sesion',
+  register: '/registrarse',
+  forgotPassword: '/olvide-contrasena'
 };
 export const navItems = [['home', 'home', 'Inicio'], ['takes', 'calendar', 'Tomas'], ['profile', 'user', 'Perfil']];

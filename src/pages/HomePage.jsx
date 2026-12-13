@@ -2,6 +2,7 @@ import { bottle } from '../assets';
 import Header from '../components/layout/Header';
 import Icon from '../components/ui/Icon';
 import MedicineRow from '../components/medicines/MedicineRow';
+import PageReaderControls from '../components/accessibility/PageReaderControls';
 export default function HomePage({
   name,
   medicines,
@@ -12,6 +13,7 @@ export default function HomePage({
 }) {
   return <>
           <Header variant="home" onNavigate={navigate} onHistory={openHistory} />
+          <PageReaderControls />
           <div className="home-heading"><h1>¡Hola, {name.split(' ')[0]}!</h1><p>Aquí puedes gestionar tus<br className="mobile-only" /> medicamentos y tomas.</p><img className="home-bottle-mobile" src={bottle} alt="" /></div>
           <div className="action-grid">
             <button className="action-card action-now" onClick={() => navigate('now')}><Icon name="calendar" size={56} /><strong>¿Qué me toca<br />ahora?</strong><Icon name="arrow" size={27} /></button>

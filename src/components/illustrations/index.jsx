@@ -1,7 +1,21 @@
 export function Waves({
   className = ''
 }) {
-  if (className.includes('auth-top-wave')) return <svg className={`waves ${className}`} viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#d9f5ec" d="M0 0C170-12 255 150 430 125S680 4 800 36V0Z" /></svg>;
+  if (className.includes('auth-top-wave')) return <svg className={`waves ${className}`} viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="auth-top-mint" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c5ecdf" stopOpacity=".8" /><stop offset=".55" stopColor="#dff5ec" stopOpacity=".6" /><stop offset="1" stopColor="#b6e6d4" stopOpacity=".7" /></linearGradient>
+    </defs>
+    <path fill="url(#auth-top-mint)" d="M0 0H1440V76C1190 12 1068 66 846 132C570 214 302 172 0 72Z" />
+    <path fill="#bde9d9" fillOpacity=".32" d="M0 0H1440V32C1160-12 1000 30 798 91C514 176 240 114 0 42Z" />
+  </svg>;
+  if (className.includes('auth-bottom-wave')) return <svg className={`waves ${className}`} viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="auth-bottom-mint" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d2f1e5" /><stop offset="1" stopColor="#a9dfcb" /></linearGradient>
+    </defs>
+    <path fill="#e0f5ec" d="M0 62C230 2 420 154 700 96S1190 16 1440 76V180H0Z" />
+    <path fill="url(#auth-bottom-mint)" fillOpacity=".8" d="M0 110C248 56 432 172 736 126S1200 70 1440 120V180H0Z" />
+    <path fill="#b5e7d5" fillOpacity=".5" d="M0 146C252 106 458 178 760 152S1180 118 1440 150V180H0Z" />
+  </svg>;
   return <svg className={`waves ${className}`} viewBox="0 0 800 180" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="wave-mint" x2="0" y2="1"><stop stopColor="#b5eadc" /><stop offset="1" stopColor="#e6f8f2" /></linearGradient></defs>
     <path fill="#e0f7ef" d="M0 30C160 30 210 155 390 100S650 25 800 85V180H0Z" />

@@ -3,12 +3,12 @@
 }
 
 .upload-heading h1 {
-  font-size: calc(36px - 2pt);
+  font-size: calc((36px - 2pt) * var(--a11y-text-scale,1));
   margin-bottom: 8px;
 }
 
 .upload-heading p {
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.5;
 }
 
@@ -47,7 +47,7 @@
 }
 
 .drop-zone>p {
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.4;
   margin: 8px 0 25px;
 }
@@ -57,7 +57,7 @@
   background: linear-gradient(170deg,#fbfffd,#d9f6ea);
   color: #006d41;
   min-height: 52px;
-  font-size: calc(22px - 2pt);
+  font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .upload-link {
@@ -68,7 +68,7 @@
   color: #007949;
   background: none;
   text-decoration: underline;
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 600;
   margin-top: 18px;
 }
@@ -85,13 +85,13 @@
 }
 
 .privacy-note p {
-  font-size: calc(17px - 2pt);
+  font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   color: #07151c;
   line-height: 1.3;
 }
 
 .example-link {
-  font-size: 14px;
+  font-size: calc(14px * var(--a11y-text-scale,1));
   color: #037b4f;
   background: none;
   padding: 10px 0;
@@ -119,14 +119,14 @@
 }
 
 .flow-card h2,.flow-card h1 {
-  font-size: calc(33px - 2pt);
+  font-size: calc((33px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.18;
   letter-spacing: -.6px;
   font-weight: 750;
 }
 
 .flow-card>p {
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.35;
   margin: 19px 0 28px;
 }
@@ -140,7 +140,7 @@
 }
 
 .flow-buttons .button {
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .confirm-card {
@@ -150,7 +150,7 @@
 }
 
 .confirm-card h2 {
-  font-size: calc(30px - 2pt);
+  font-size: calc((30px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .confirm-medicines {
@@ -185,18 +185,18 @@
 
 .confirm-medicines strong {
   font-family: var(--heading-font);
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   white-space: nowrap;
 }
 
 .confirm-medicines strong span {
   font-family: var(--body-font);
   font-weight: 400;
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .example-caption {
-  font-size: 11px;
+  font-size: calc(11px * var(--a11y-text-scale,1));
   color: #618378;
   margin-top: 10px;
 }
@@ -248,7 +248,7 @@
 }
 
 .error-layout .pharmacy-card>p {
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .error-layout .privacy-note {
@@ -258,7 +258,7 @@
 }
 
 .error-layout .privacy-note p {
-  font-size: calc(16px - 2pt);
+  font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .error-layout .flow-buttons {
@@ -279,7 +279,7 @@
 }
 
 .processing-card h1 {
-  font-size: calc(35px - 2pt);
+  font-size: calc((35px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.2;
   margin: 20px 0 38px;
 }
@@ -297,7 +297,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   white-space: nowrap;
 }
 
@@ -307,7 +307,7 @@
 }
 
 .processing-card>small {
-  font-size: 12px;
+  font-size: calc(12px * var(--a11y-text-scale,1));
   display: block;
   color: #5b766a;
   margin-top: 30px;
@@ -377,7 +377,7 @@
 .camera-guide {
   position: relative;
   z-index: 1;
-  font-size: calc(19px - 2pt);
+  font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.3;
   text-align: center;
   background: #312d25aa;
@@ -446,7 +446,7 @@
 }
 
 .example-paper strong {
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   text-align: center;
   line-height: 1.4;
   margin-bottom: 20px;
@@ -455,13 +455,13 @@
 
 .example-paper p {
   font-family: 'Segoe Print','Comic Sans MS',cursive;
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.5;
   margin: 7px 0;
 }
 
 .example-paper>span {
-  font-size: 11px;
+  font-size: calc(11px * var(--a11y-text-scale,1));
   text-align: right;
   margin-top: 12px;
   font-style: italic;
@@ -472,7 +472,7 @@
   z-index: 1;
   color: #fff;
   background: #302b238a;
-  font-size: 12px;
+  font-size: calc(12px * var(--a11y-text-scale,1));
   border-radius: 8px;
   padding: 7px 12px;
   margin: 17px 0 0;
@@ -536,47 +536,47 @@
     gap: 20px;
   }
   .upload-heading h1 {
-    font-size: calc(32px - 2pt);
+    font-size: calc((32px - 2pt) * var(--a11y-text-scale,1));
   }
   .upload-heading p {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
   .drop-zone {
     padding: 23px;
     min-height: 455px;
   }
   .drop-zone>p {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-card {
     padding: 25px 17px 20px;
     min-height: 500px;
   }
   .confirm-card h2 {
-    font-size: calc(27px - 2pt);
+    font-size: calc((27px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-medicines strong {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-medicines strong span {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-medicines>div {
     padding: 7px 9px;
     gap: 7px;
   }
   .flow-buttons .button {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
     padding-inline: 16px;
   }
   .error-layout .flow-card {
     padding-inline: 20px;
   }
   .error-layout h2 {
-    font-size: calc(31px - 2pt);
+    font-size: calc((31px - 2pt) * var(--a11y-text-scale,1));
   }
   .error-layout .flow-card>p {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   }
 }
 
@@ -589,10 +589,10 @@
     min-height: 420px;
   }
   .drop-zone>p {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
   .drop-zone>.button {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   }
   .document-art {
     width: 150px;
@@ -603,7 +603,7 @@
     min-height: 465px;
   }
   .confirm-card h2 {
-    font-size: calc(25px - 2pt);
+    font-size: calc((25px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-medicines>div {
     padding: 5px 7px;
@@ -612,10 +612,10 @@
     border-radius: 15px;
   }
   .confirm-medicines strong {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-medicines strong span {
-    font-size: 14px;
+    font-size: calc(14px * var(--a11y-text-scale,1));
   }
   .confirm-medicines .medicine-art {
     width: 25px;
@@ -625,7 +625,7 @@
     height: 13px;
   }
   .flow-buttons .button {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
     gap: 8px;
     padding: 11px 12px;
   }
@@ -633,7 +633,7 @@
     padding: 12px;
   }
   .privacy-note p {
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
   }
   .error-layout {
     gap: 18px;
@@ -643,10 +643,10 @@
     min-height: 570px;
   }
   .error-layout h2 {
-    font-size: calc(28px - 2pt);
+    font-size: calc((28px - 2pt) * var(--a11y-text-scale,1));
   }
   .error-layout .flow-card>p {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
   .error-layout .document-art {
     width: 170px;
@@ -657,7 +657,7 @@
     height: 160px;
   }
   .error-layout .privacy-note p {
-    font-size: 13px;
+    font-size: calc(13px * var(--a11y-text-scale,1));
   }
 }
 
@@ -673,11 +673,11 @@
     height: 115px;
   }
   .upload-heading h1 {
-    font-size: calc(31px - 2pt);
+    font-size: calc((31px - 2pt) * var(--a11y-text-scale,1));
     margin: 28px 0 13px;
   }
   .upload-heading p {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.5;
   }
   .upload-layout {
@@ -695,13 +695,13 @@
     width: 190px;
   }
   .drop-zone>p {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
   .drop-zone>.button {
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   }
   .privacy-note p {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   }
   .flow-mode .main-content {
     padding: 90px 20px 48px;
@@ -721,12 +721,12 @@
     max-width: 390px;
   }
   .flow-card h1,.flow-card h2 {
-    font-size: calc(34px - 2pt);
+    font-size: calc((34px - 2pt) * var(--a11y-text-scale,1));
     letter-spacing: -.8px;
     line-height: 1.18;
   }
   .flow-card>p {
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.35;
     margin-top: 32px;
   }
@@ -734,7 +734,7 @@
     gap: 20px;
   }
   .flow-card .flow-buttons .button {
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-card {
     min-height: 0;
@@ -742,7 +742,7 @@
     text-align: center;
   }
   .confirm-card h2 {
-    font-size: calc(28px - 2pt);
+    font-size: calc((28px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.2;
     white-space: nowrap;
     letter-spacing: -1px;
@@ -766,11 +766,11 @@
     height: 19px;
   }
   .confirm-medicines strong {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
     letter-spacing: -.5px;
   }
   .confirm-medicines strong span {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
     letter-spacing: -.3px;
   }
   .confirm-card .flow-buttons {
@@ -778,7 +778,7 @@
     padding-top: 28px;
   }
   .example-caption {
-    font-size: 10px;
+    font-size: calc(10px * var(--a11y-text-scale,1));
     color: #658c7d;
     margin-top: 15px;
   }
@@ -792,11 +792,11 @@
     margin-bottom: 24px;
   }
   .deleted-card h1 {
-    font-size: calc(37px - 2pt);
+    font-size: calc((37px - 2pt) * var(--a11y-text-scale,1));
   }
   .deleted-card>p {
     margin-top: 33px;
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.35;
     max-width: 320px;
   }
@@ -825,10 +825,10 @@
     margin: 0 0 28px;
   }
   .error-layout h2 {
-    font-size: calc(36px - 2pt);
+    font-size: calc((36px - 2pt) * var(--a11y-text-scale,1));
   }
   .error-layout .flow-card>p {
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.35;
     max-width: 330px;
     margin-top: 30px;
@@ -839,7 +839,7 @@
     margin-bottom: 18px;
   }
   .error-layout .pharmacy-card>p {
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.35;
     margin-top: 18px;
   }
@@ -852,7 +852,7 @@
     padding-top: 25px;
   }
   .error-layout .flow-buttons .button {
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   }
   .error-layout .mobile-only.button {
     display: flex!important;
@@ -865,7 +865,7 @@
     height: 255px;
   }
   .processing-card h1 {
-    font-size: calc(35px - 2pt);
+    font-size: calc((35px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.15;
     margin: 30px 0 40px;
   }
@@ -875,7 +875,7 @@
   }
   .processing-steps>div {
     gap: 15px;
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .processing-steps .check-circle {
     height: 30px;
@@ -894,7 +894,7 @@
     padding: 20px 24px 28px;
   }
   .camera-guide {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
     margin-top: 34px;
     margin-bottom: 26px;
     padding: 11px 20px;
@@ -907,11 +907,11 @@
     padding: 28px 23px 20px;
   }
   .example-paper strong {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     margin-bottom: 20px;
   }
   .example-paper p {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.5;
   }
   .camera-controls {
@@ -929,13 +929,13 @@
     padding-top: 70px;
   }
   .flow-card h1,.flow-card h2 {
-    font-size: calc(31px - 2pt);
+    font-size: calc((31px - 2pt) * var(--a11y-text-scale,1));
   }
   .flow-card>p {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-card h2 {
-    font-size: calc(25px - 2pt);
+    font-size: calc((25px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-medicines>div {
     padding: 8px 11px;
@@ -943,22 +943,22 @@
     min-height: 60px;
   }
   .confirm-medicines strong {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-medicines strong span {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   }
   .confirm-medicines .medicine-art {
     width: 35px;
   }
   .flow-card .flow-buttons .button {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .error-layout h2 {
-    font-size: calc(32px - 2pt);
+    font-size: calc((32px - 2pt) * var(--a11y-text-scale,1));
   }
   .error-layout .flow-card>p {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
   .error-layout .document-art {
     width: 200px;
@@ -970,24 +970,24 @@
     height: 180px;
   }
   .deleted-card>p {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
   .processing-card>img {
     width: 240px;
     height: 225px;
   }
   .processing-card h1 {
-    font-size: calc(32px - 2pt);
+    font-size: calc((32px - 2pt) * var(--a11y-text-scale,1));
   }
   .processing-steps>div {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     gap: 12px;
   }
   .camera-view {
     padding: 17px 20px 25px;
   }
   .camera-guide {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
     margin-top: 27px;
     margin-bottom: 22px;
   }
@@ -995,10 +995,10 @@
     padding: 20px;
   }
   .example-paper strong {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   }
   .example-paper p {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
 }
 
@@ -1024,7 +1024,7 @@
   }
   .error-layout .flow-card>p {
     margin-top: 22px;
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .deleted-card .trash-art {
     width: 165px;
@@ -1033,7 +1033,7 @@
   }
   .deleted-card>p {
     margin-top: 25px;
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
   .processing-card {
     margin-top: 0;
@@ -1060,15 +1060,15 @@
   }
   .example-paper strong {
     margin-bottom: 9px;
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   }
   .example-paper p {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.4;
   }
   .camera-demo-label {
     margin-top: 12px;
-    font-size: 11px;
+    font-size: calc(11px * var(--a11y-text-scale,1));
   }
   .shutter-button {
     width: 72px;

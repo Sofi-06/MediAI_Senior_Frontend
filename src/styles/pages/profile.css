@@ -25,7 +25,7 @@
 }
 
 .profile-intro h2 {
-  font-size: calc(26px - 2pt);
+  font-size: calc((26px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .profile-options {
@@ -46,7 +46,7 @@
   background: none;
   text-align: left;
   border-bottom: 1px solid #daece7;
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .profile-options>button:last-child {
@@ -63,7 +63,7 @@
 
 .profile-options small {
   display: block;
-  font-size: 15px;
+  font-size: calc(15px * var(--a11y-text-scale,1));
   margin-top: 2px;
 }
 
@@ -82,7 +82,7 @@
     margin: auto;
   }
   .page-profile .screen-title {
-    font-size: calc(29px - 2pt);
+    font-size: calc((29px - 2pt) * var(--a11y-text-scale,1));
     margin: 24px 0 17px;
   }
   .profile-avatar {
@@ -95,7 +95,7 @@
     height: 47px;
   }
   .profile-intro h2 {
-    font-size: calc(27px - 2pt);
+    font-size: calc((27px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.2;
   }
   .profile-intro {
@@ -108,7 +108,7 @@
   .profile-options>button,.profile-option {
     padding: 18px 14px;
     gap: 15px;
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
     min-height: 67px;
   }
   .profile-options>button:nth-child(3) {
@@ -119,26 +119,26 @@
     height: 26px;
   }
   .profile-options small {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
     margin-top: 3px;
   }
   .profile-card>.button {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
     min-height: 55px;
   }
 }
 
 @media(max-width:370px) {
   .profile-options>button,.profile-option {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
     padding: 16px 12px;
     gap: 12px;
   }
   .profile-options small {
-    font-size: 14px;
+    font-size: calc(14px * var(--a11y-text-scale,1));
   }
   .profile-intro h2 {
-    font-size: calc(25px - 2pt);
+    font-size: calc((25px - 2pt) * var(--a11y-text-scale,1));
   }
 }
 
@@ -160,7 +160,7 @@
 }
 
 .profile-subtitle {
-  font-size: calc(20px - 2pt);
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.5;
   margin: -18px 0 30px;
 }
@@ -206,12 +206,12 @@
 }
 
 .profile-history-heading h2 {
-  font-size: calc(28px - 2pt);
+  font-size: calc((28px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.2;
 }
 
 .profile-history-card>p {
-  font-size: calc(19px - 2pt);
+  font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.4;
   margin-bottom: 22px;
 }
@@ -226,11 +226,11 @@
 }
 
 .profile-history-list .history-row strong {
-  font-size: calc(21px - 2pt);
+  font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .profile-history-list .history-row>div>span {
-  font-size: calc(16px - 2pt);
+  font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.4;
 }
 
@@ -239,13 +239,13 @@
 }
 
 .profile-history-card .empty-state h3 {
-  font-size: calc(23px - 2pt);
+  font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
   margin: 17px 0 12px;
   color: #173b2c;
 }
 
 .profile-history-card .empty-state p {
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.5;
 }
 
@@ -338,7 +338,7 @@
 }
 
 .profile-section h2 {
-  font-size: calc(27px - 2pt);
+  font-size: calc((27px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 750;
   letter-spacing: -.6px;
   line-height: 1.2;
@@ -409,7 +409,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: calc(19px - 2pt);
+  font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   min-width: 0;
 }
 
@@ -450,7 +450,7 @@
   min-width: 0;
   padding: 0;
   color: #1b2823;
-  font-size: calc(19px - 2pt);
+  font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.3;
 }
 
@@ -461,12 +461,12 @@
 }
 
 .field-prefix {
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   color: #426455;
 }
 
 .phone-section h2>span {
-  font-size: calc(22px - 2pt);
+  font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 500;
   white-space: nowrap;
 }
@@ -492,7 +492,7 @@
 }
 
 .profile-phone-display>strong {
-  font-size: calc(25px - 2pt);
+  font-size: calc((25px - 2pt) * var(--a11y-text-scale,1));
   white-space: nowrap;
   font-weight: 600;
 }
@@ -502,7 +502,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 14px;
+  font-size: calc(14px * var(--a11y-text-scale,1));
   color: #00774e;
   background: #dff3e8;
   padding: 7px 10px;
@@ -511,13 +511,13 @@
 }
 
 .profile-section>p {
-  font-size: calc(18px - 2pt);
+  font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.45;
   margin: 0 0 18px;
 }
 
 .profile-section>.button {
-  font-size: calc(19px - 2pt);
+  font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   min-height: 45px;
   padding: 10px 18px;
 }
@@ -572,17 +572,17 @@
 }
 
 .profile-recent-row strong {
-  font-size: calc(17px - 2pt);
+  font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .profile-recent-row>div>span {
-  font-size: 13px;
+  font-size: calc(13px * var(--a11y-text-scale,1));
   color: #73877a;
 }
 
 .recent-status {
   margin-left: auto;
-  font-size: 12px;
+  font-size: calc(12px * var(--a11y-text-scale,1));
   color: #167a52;
   background: #e5f5eb;
   border-radius: 6px;
@@ -616,7 +616,7 @@
 }
 
 .profile-save-footer .button {
-  font-size: calc(23px - 2pt);
+  font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
   min-height: 58px;
   border-radius: 23px;
 }
@@ -624,7 +624,7 @@
 .profile-save-footer>div>span {
   display: block;
   text-align: center;
-  font-size: 12px;
+  font-size: calc(12px * var(--a11y-text-scale,1));
   color: #6b8877;
   margin-top: 11px;
   line-height: 1.5;
@@ -636,7 +636,7 @@
   border: 1px solid #f2d4ca;
   padding: 12px 14px;
   border-radius: 11px;
-  font-size: calc(16px - 2pt);
+  font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.5;
   margin-bottom: 14px;
 }
@@ -662,7 +662,7 @@
     padding: 28px;
   }
   .profile-section h2 {
-    font-size: calc(30px - 2pt);
+    font-size: calc((30px - 2pt) * var(--a11y-text-scale,1));
   }
   .personal-fields-layout {
     grid-template-columns: 145px 1fr;
@@ -673,7 +673,7 @@
     height: 145px;
   }
   .profile-section>p {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
 }
 
@@ -691,7 +691,7 @@
     padding: 22px;
   }
   .profile-section h2 {
-    font-size: calc(25px - 2pt);
+    font-size: calc((25px - 2pt) * var(--a11y-text-scale,1));
   }
   .personal-fields-layout {
     grid-template-columns: 95px 1fr;
@@ -706,7 +706,7 @@
     height: 72px;
   }
   .profile-field,.profile-field-control input {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   }
   .profile-field-control {
     gap: 9px;
@@ -717,13 +717,13 @@
     height: 20px;
   }
   .profile-phone-display>strong {
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
   }
   .example-phone-badge {
-    font-size: 13px;
+    font-size: calc(13px * var(--a11y-text-scale,1));
   }
   .phone-section h2>span {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
 }
 
@@ -744,7 +744,7 @@
     height: 135px;
   }
   .profile-field,.profile-field-control input {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .profile-save-footer {
     grid-template-columns: 160px 1fr;
@@ -753,7 +753,7 @@
 
 @media(max-width:760px) {
   .page-profile {
-    padding: 66px 17px 112px;
+    padding: 66px 17px calc(116px + env(safe-area-inset-bottom,0px));
   }
   .profile-toolbar {
     display: none;
@@ -771,10 +771,10 @@
     height: 42px;
   }
   .profile-page-heading h1 {
-    font-size: calc(32px - 2pt);
+    font-size: calc((32px - 2pt) * var(--a11y-text-scale,1));
   }
   .profile-page-heading p {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.4;
     margin-top: 8px;
   }
@@ -795,7 +795,7 @@
     width: 100%;
   }
   .profile-section h2 {
-    font-size: calc(24px - 2pt);
+    font-size: calc((24px - 2pt) * var(--a11y-text-scale,1));
     letter-spacing: -.5px;
     margin-bottom: 20px;
   }
@@ -828,7 +828,7 @@
   }
   .profile-field {
     gap: 7px;
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   }
   .profile-field-control {
     min-height: 43px;
@@ -841,14 +841,14 @@
     height: 19px;
   }
   .profile-field-control input {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.35;
   }
   .profile-field-control input[type=date] {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   }
   .phone-section h2>span {
-    font-size: calc(19px - 2pt);
+    font-size: calc((19px - 2pt) * var(--a11y-text-scale,1));
   }
   .profile-phone-display {
     gap: 10px;
@@ -863,19 +863,19 @@
     height: 25px;
   }
   .profile-phone-display>strong {
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   }
   .example-phone-badge {
-    font-size: 12px;
+    font-size: calc(12px * var(--a11y-text-scale,1));
     padding: 6px 9px;
   }
   .profile-section>p {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
     line-height: 1.45;
     margin-bottom: 17px;
   }
   .profile-section>.button {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
     min-height: 45px;
     padding: 10px 14px;
     gap: 9px;
@@ -886,7 +886,7 @@
     height: 21px;
   }
   .profile-history-section h2,.emergency-section h2 {
-    font-size: calc(23px - 2pt);
+    font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
     gap: 10px;
     margin-bottom: 13px;
   }
@@ -905,13 +905,13 @@
     gap: 4px;
   }
   .profile-recent-row strong {
-    font-size: calc(17px - 2pt);
+    font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
   }
   .profile-recent-row>div>span {
-    font-size: 13px;
+    font-size: calc(13px * var(--a11y-text-scale,1));
   }
   .recent-status {
-    font-size: 11px;
+    font-size: calc(11px * var(--a11y-text-scale,1));
     padding: 5px 6px;
   }
   .emergency-section .profile-field-control {
@@ -919,15 +919,13 @@
     gap: 10px;
   }
   .emergency-section .profile-field-control input {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
   .field-prefix {
-    font-size: calc(16px - 2pt);
+    font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
   }
   .profile-save-footer {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 18px;
+    display: block;
     min-height: 0;
     margin-top: 20px;
   }
@@ -936,21 +934,18 @@
     padding: 0;
   }
   .profile-save-footer .button {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
     border-radius: 22px;
     min-height: 54px;
   }
   .profile-save-footer>div>span {
-    font-size: 12px;
+    font-size: calc(12px * var(--a11y-text-scale,1));
   }
   .profile-save-footer>img {
-    width: 120px;
-    height: 120px;
-    align-self: flex-start;
-    margin-left: 25px;
+    display: none;
   }
   .profile-form-error {
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
   }
   .profile-mobile-logout {
     display: flex;
@@ -958,14 +953,14 @@
     justify-content: center;
     gap: 8px;
     width: 100%;
-    font-size: 15px;
+    font-size: calc(15px * var(--a11y-text-scale,1));
     background: transparent;
     color: #27674a;
     padding: 15px;
     margin-top: 5px;
   }
   .profile-field-control input,.emergency-section .profile-field-control input,.profile-field-control input[type=date] {
-    font-size: 16px;
+    font-size: calc(16px * var(--a11y-text-scale,1));
   }
 }
 
@@ -979,19 +974,19 @@
     margin: 0 auto 7px;
   }
   .profile-field-control input[type=date] {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
   .personal-inputs .profile-field-control input {
-    font-size: calc(18px - 2pt);
+    font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
   }
   .profile-history-section h2,.emergency-section h2 {
-    font-size: calc(21px - 2pt);
+    font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
   .profile-section {
     padding: 19px 15px;
   }
   .profile-phone-display>strong {
-    font-size: calc(20px - 2pt);
+    font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
   }
   .example-phone-badge {
     margin-left: 51px;
@@ -1019,6 +1014,6 @@
     margin: 0;
   }
   .profile-details-form .profile-field-control input {
-    font-size: 16px;
+    font-size: calc(16px * var(--a11y-text-scale,1));
   }
 }

@@ -24,12 +24,12 @@
 }
 
 .dose-card h2 {
-  font-size: calc(30px - 2pt);
+  font-size: calc((30px - 2pt) * var(--a11y-text-scale,1));
   line-height: 1.3;
 }
 
 .dose-card>p {
-  font-size: calc(23px - 2pt);
+  font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
   margin: 5px 0 24px;
 }
 
@@ -38,7 +38,7 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  font-size: calc(23px - 2pt);
+  font-size: calc((23px - 2pt) * var(--a11y-text-scale,1));
   font-weight: 700;
   background: #def5ed;
   padding: 17px 12px;
@@ -73,7 +73,7 @@
     padding-inline: 20px;
   }
   .page-now .screen-title {
-    font-size: calc(27px - 2pt);
+    font-size: calc((27px - 2pt) * var(--a11y-text-scale,1));
     margin-bottom: 20px;
     letter-spacing: -1px;
   }
@@ -93,15 +93,15 @@
     width: 190px;
   }
   .dose-card h2 {
-    font-size: calc(29px - 2pt);
+    font-size: calc((29px - 2pt) * var(--a11y-text-scale,1));
     font-weight: 700;
   }
   .dose-card>p {
-    font-size: calc(24px - 2pt);
+    font-size: calc((24px - 2pt) * var(--a11y-text-scale,1));
     margin: 3px 0 24px;
   }
   .dose-time {
-    font-size: calc(24px - 2pt);
+    font-size: calc((24px - 2pt) * var(--a11y-text-scale,1));
     min-height: 61px;
     padding: 14px 9px;
     border-radius: 27px;
@@ -111,18 +111,18 @@
     gap: 16px;
   }
   .page-now .button {
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   }
 }
 
 @media(max-width:370px) {
   .dose-time {
-    font-size: calc(22px - 2pt);
+    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   }
   .dose-art {
     height: 164px;
   }
   .page-now .screen-title {
-    font-size: calc(25px - 2pt);
+    font-size: calc((25px - 2pt) * var(--a11y-text-scale,1));
   }
 }
