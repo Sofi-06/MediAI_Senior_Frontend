@@ -14,6 +14,11 @@ import { ApiError } from '../services/api';
 import { logout, signedInUser } from '../services/auth';
 const todayKey = () => new Date().toLocaleDateString('en-CA');
 const errorText = (error, fallback) => (error instanceof ApiError || error instanceof Error ? error.message : fallback);
+// El servidor manda una frase por oración y sin punto final: se muestran seguidas.
+const phrasesText = (phrases = []) => {
+  const text = phrases.map(phrase => String(phrase).trim().replace(/\.$/, '')).filter(Boolean).join('. ');
+  return text ? `${text}.` : '';
+};
 // La tarjeta de "¿Qué me toca ahora?". Una respuesta vacía del servidor no prueba que la
 // persona ya terminó sus tomas: "todo listo" solo cuando el historial muestra una toma
 // registrada hoy y ninguna quedó sin registro.
@@ -29,6 +34,14 @@ const elapsed = (value, now = new Date()) => {
   if (!match) return false;
   const at = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4]), Number(match[5]));
   return at.getTime() <= now.getTime();
+};
+// La ventana de una toma dura una hora después de su hora: pasado ese margen el servidor ya no la acepta.
+const DOSE_WINDOW_MS = 60 * 60 * 1000;
+const closedDose = (value, now = new Date()) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(value || ''));
+  if (!match) return false;
+  const at = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4]), Number(match[5]));
+  return now.getTime() - at.getTime() > DOSE_WINDOW_MS;
 };
 export default function useAppState() {
   const [page, setPage] = useState(() => Object.keys(paths).find(key => paths[key] === window.location.pathname) || 'home');
@@ -128,6 +141,11 @@ export default function useAppState() {
       state: DOSE_EMPTY
     };
   })();
+  // Tomas de hoy que ya cerraron su ventana y quedaron sin registro: no se pueden marcar.
+  const closedTakes = todayRecords.filter(record => record.status !== 'taken' && closedDose(record.scheduledAt)).filter(record => !doses.some(dose => dose.id === record.id)).map(record => ({
+    id: record.id,
+    time: clockFromLocalDateTime(record.scheduledAt)
+  }));
   const allHistory = apiHistory ?? mergeHistory(records, demoRecords);
   // El backend ya filtra por días; acá solo queda el filtro por medicina.
   const historyRecords = apiHistory
@@ -146,7 +164,7 @@ export default function useAppState() {
     try {
       const currentDoses = await loadCurrentDoses(pictureFor);
       setDoses(currentDoses.doses);
-      setDoseMessage(currentDoses.phrases[0] || '');
+      setDoseMessage(phrasesText(currentDoses.phrases));
       setDosesFailed(false);
     } catch {
       // Se queda lo que ya está en pantalla, pero la pantalla ya no afirma que terminó.
@@ -195,7 +213,7 @@ export default function useAppState() {
         const currentDoses = await loadCurrentDoses(pictureFor);
         if (!cancelled) {
           setDoses(currentDoses.doses);
-          setDoseMessage(currentDoses.phrases[0] || '');
+          setDoseMessage(phrasesText(currentDoses.phrases));
           setDosesFailed(false);
         }
       } catch {
@@ -455,6 +473,7 @@ export default function useAppState() {
     contentRef,
     next,
     current: doseCard,
+    closedTakes,
     done,
     allHistory,
     historyRecords,
