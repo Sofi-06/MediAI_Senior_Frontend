@@ -51,6 +51,69 @@ export function clockLabel(hours = [], mealMoments = []) {
   return '';
 }
 
+/**
+ * Hora de referencia de cada comida. Es una copia de la regla del backend
+ * (MealMoment.referenceHour, en MediAI_Senior_Backend, domain/enums/MealMoment.java).
+ * Allá esa hora solo sirve para saber qué toca ahora y nunca se le muestra a la persona;
+ * acá sirve para reconocer a qué comida corresponde una toma del historial. Si cambia allá,
+ * hay que cambiarla acá.
+ */
+const MEAL_REFERENCE_HOURS = {
+  FASTING: 6,
+  BEFORE_BREAKFAST: 7,
+  BREAKFAST: 7,
+  AFTER_BREAKFAST: 7,
+  BEFORE_LUNCH: 12,
+  LUNCH: 12,
+  AFTER_LUNCH: 12,
+  BEFORE_DINNER: 19,
+  DINNER: 19,
+  AFTER_DINNER: 19,
+  BEDTIME: 21
+};
+
+/** "06:00:00" → { hour: 6, minute: 0 } */
+function clockParts(value) {
+  const match = /^(\d{1,2}):(\d{2})/.exec(String(value || ''));
+  return match ? { hour: Number(match[1]), minute: Number(match[2]) } : null;
+}
+
+/** "2026-12-14" + 14 → "2026-12-14T14:00:00", el formato de fecha y hora de la API. */
+function localDateTime(date, hour, minute = 0) {
+  if (!date) return '';
+  return `${date}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:00`;
+}
+
+/**
+ * Las tomas de un día según lo que manda `GET /medicines`: una fila por cada hora o por cada
+ * comida de la medicina. No se inventa ninguna hora: si el servidor no manda horario, la lista
+ * queda vacía.
+ */
+export function scheduledDoses(medicine, date) {
+  const id = medicine?.medicineId || medicine?.id || '';
+  const rows = [];
+  (Array.isArray(medicine?.hours) ? medicine.hours : []).forEach(value => {
+    const parts = clockParts(value);
+    if (!parts) return;
+    rows.push({
+      id,
+      dateTime: localDateTime(date, parts.hour, parts.minute),
+      time: formatClock(parts.hour, parts.minute),
+      mealMoment: null
+    });
+  });
+  (Array.isArray(medicine?.mealMoments) ? medicine.mealMoments : []).forEach(moment => {
+    const reference = MEAL_REFERENCE_HOURS[moment];
+    rows.push({
+      id,
+      dateTime: reference === undefined ? '' : localDateTime(date, reference),
+      time: mealLabel(moment),
+      mealMoment: moment
+    });
+  });
+  return rows;
+}
+
 /** Solo hay dos dibujos: cápsula para CAPSULE y tableta para el resto. */
 export function imageKind(form) {
   return form === 'CAPSULE' ? 'capsule' : 'tablet';
@@ -64,6 +127,9 @@ export function medicineFromStep(step, pictureFor) {
     dose: step?.dose || '',
     strength: step?.strength || '',
     time: clockLabel(step?.hours, step?.mealMoments),
+    // El horario completo: la lista de tomas de hoy necesita todas las horas, no solo la primera.
+    hours: Array.isArray(step?.hours) ? step.hours : [],
+    mealMoments: Array.isArray(step?.mealMoments) ? step.mealMoments : [],
     image: pictureFor(step?.form),
     prescriptionId: step?.prescriptionId || null,
     stepNumber: step?.stepNumber ?? null,
