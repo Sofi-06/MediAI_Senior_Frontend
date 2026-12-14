@@ -6,7 +6,7 @@ import { readProfile, readRecords, persistProfile, persistRecords } from '../ser
 import { generateDemoRecords } from '../data/demoHistory';
 import { mergeHistory, filterHistory } from '../utils/history';
 import { readHistoryDays } from '../utils/navigation';
-import { doseKey, historyFromApi } from '../services/mappers';
+import { clockFromLocalDateTime, doseKey, historyFromApi } from '../services/mappers';
 import { pictureFor } from '../utils/medicineImage';
 import { confirmPrescription, loadCurrentDoses, loadDoseHistory, loadTreatment, registerDose } from '../services/backend';
 import { readPhoto } from '../services/prescription';
@@ -14,6 +14,22 @@ import { ApiError } from '../services/api';
 import { logout, signedInUser } from '../services/auth';
 const todayKey = () => new Date().toLocaleDateString('en-CA');
 const errorText = (error, fallback) => (error instanceof ApiError || error instanceof Error ? error.message : fallback);
+// La tarjeta de "¿Qué me toca ahora?". Una respuesta vacía del servidor no prueba que la
+// persona ya terminó sus tomas: "todo listo" solo cuando el historial muestra una toma
+// registrada hoy y ninguna quedó sin registro.
+const DOSE_NOW = 'now';
+const DOSE_PENDING = 'pending';
+const DOSE_DONE = 'done';
+const DOSE_LOADING = 'loading';
+const DOSE_ERROR = 'error';
+const DOSE_EMPTY = 'empty';
+// "2026-12-14T06:00:00" ya pasó, en el reloj del equipo.
+const elapsed = (value, now = new Date()) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(value || ''));
+  if (!match) return false;
+  const at = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4]), Number(match[5]));
+  return at.getTime() <= now.getTime();
+};
 export default function useAppState() {
   const [page, setPage] = useState(() => Object.keys(paths).find(key => paths[key] === window.location.pathname) || 'home');
   const [records, setRecords] = useState(readRecords);
@@ -28,6 +44,9 @@ export default function useAppState() {
   // Con el backend conectado la lista arranca vacía: la llena GET /medicines.
   const [medicines, setMedicines] = useState(() => (backendReady ? [] : demoMedicines));
   const [doses, setDoses] = useState([]);
+  // Si la consulta de la toma de ahora terminó y si falló: sin respuesta no se puede decir que ya terminó.
+  const [dosesReady, setDosesReady] = useState(!backendReady);
+  const [dosesFailed, setDosesFailed] = useState(false);
   const [doseMessage, setDoseMessage] = useState('');
   const [apiHistory, setApiHistory] = useState(null);
   const [takenNow, setTakenNow] = useState(() => new Set());
@@ -74,6 +93,41 @@ export default function useAppState() {
     }
     return takenToday.has(med.id) || taken.some(record => record.id === med.id);
   };
+  // Tomas de hoy según el servidor (o los registros locales de la demostración).
+  const todayRecords = apiHistory
+    ? apiHistory.filter(record => record.date === todayKey())
+    : taken.map(record => ({ id: record.id, status: 'taken', scheduledAt: record.at || '' }));
+  const doseCard = (() => {
+    if (current) return {
+      ...current,
+      state: DOSE_NOW
+    };
+    if (!dosesReady) return {
+      state: DOSE_LOADING
+    };
+    // Una toma con la hora cumplida y sin registro es una toma pendiente, no "todo listo".
+    const overdue = todayRecords.filter(record => record.status !== 'taken' && elapsed(record.scheduledAt)).sort((a, b) => String(a.scheduledAt).localeCompare(String(b.scheduledAt)))[0];
+    if (overdue) {
+      const known = medicines.find(med => med.id === overdue.id) || {};
+      return {
+        state: DOSE_PENDING,
+        id: overdue.id,
+        name: overdue.name || known.name || '',
+        dose: overdue.dose || known.dose || '',
+        time: clockFromLocalDateTime(overdue.scheduledAt) || known.time || '',
+        image: known.image || pictureFor(null)
+      };
+    }
+    if (dosesFailed) return {
+      state: DOSE_ERROR
+    };
+    if (todayRecords.some(record => record.status === 'taken')) return {
+      state: DOSE_DONE
+    };
+    return {
+      state: DOSE_EMPTY
+    };
+  })();
   const allHistory = apiHistory ?? mergeHistory(records, demoRecords);
   // El backend ya filtra por días; acá solo queda el filtro por medicina.
   const historyRecords = apiHistory
@@ -93,8 +147,12 @@ export default function useAppState() {
       const currentDoses = await loadCurrentDoses(pictureFor);
       setDoses(currentDoses.doses);
       setDoseMessage(currentDoses.phrases[0] || '');
+      setDosesFailed(false);
     } catch {
-      // Se queda lo que ya está en pantalla.
+      // Se queda lo que ya está en pantalla, pero la pantalla ya no afirma que terminó.
+      setDosesFailed(true);
+    } finally {
+      setDosesReady(true);
     }
   }
   // Después de guardar una fórmula hay medicinas nuevas: se vuelve a pedir la lista al backend.
@@ -138,9 +196,13 @@ export default function useAppState() {
         if (!cancelled) {
           setDoses(currentDoses.doses);
           setDoseMessage(currentDoses.phrases[0] || '');
+          setDosesFailed(false);
         }
       } catch {
-        // Igual: la pantalla muestra su texto de siempre.
+        // Sin respuesta no se sabe si hay una toma pendiente: la pantalla lo dice así.
+        if (!cancelled) setDosesFailed(true);
+      } finally {
+        if (!cancelled) setDosesReady(true);
       }
     }
     load();
@@ -392,7 +454,7 @@ export default function useAppState() {
     fileRef,
     contentRef,
     next,
-    current,
+    current: doseCard,
     done,
     allHistory,
     historyRecords,
