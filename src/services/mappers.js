@@ -1,0 +1,110 @@
+// Traduce lo que responde la API a la forma que ya usan las pantallas.
+// Son funciones puras: no llaman a la red ni dependen del navegador.
+
+const MEAL_LABELS = {
+  FASTING: 'En ayunas',
+  BEFORE_BREAKFAST: 'Antes del desayuno',
+  BREAKFAST: 'Desayuno',
+  AFTER_BREAKFAST: 'Después del desayuno',
+  BEFORE_LUNCH: 'Antes del almuerzo',
+  LUNCH: 'Almuerzo',
+  AFTER_LUNCH: 'Después del almuerzo',
+  BEFORE_DINNER: 'Antes de la cena',
+  DINNER: 'Cena',
+  AFTER_DINNER: 'Después de la cena',
+  BEDTIME: 'Antes de dormir'
+};
+
+/** "8:00 a. m.", igual que los textos que ya muestra la aplicación. */
+export function formatClock(hour, minute) {
+  const h = Number(hour);
+  const m = Number(minute);
+  if (!Number.isInteger(h) || h < 0 || h > 23) return '';
+  const suffix = h < 12 ? 'a. m.' : 'p. m.';
+  const twelve = h % 12 === 0 ? 12 : h % 12;
+  return `${twelve}:${String(Number.isInteger(m) ? m : 0).padStart(2, '0')} ${suffix}`;
+}
+
+/** "14:00:00" → "2:00 p. m." */
+export function clockFromHour(value) {
+  const match = /^(\d{1,2}):(\d{2})/.exec(String(value || ''));
+  return match ? formatClock(match[1], match[2]) : '';
+}
+
+/**
+ * "2026-12-14T14:00:00" → "2:00 p. m."
+ * La API manda las fechas sin zona y en el reloj de la persona: se leen tal cual, sin pasar por Date.
+ */
+export function clockFromLocalDateTime(value) {
+  const match = /T(\d{2}):(\d{2})/.exec(String(value || ''));
+  return match ? formatClock(match[1], match[2]) : '';
+}
+
+export function mealLabel(moment) {
+  return MEAL_LABELS[moment] || '';
+}
+
+/** La API no manda un texto de horario: o vienen horas, o vienen comidas. */
+export function clockLabel(hours = [], mealMoments = []) {
+  if (Array.isArray(hours) && hours.length) return clockFromHour(hours[0]);
+  if (Array.isArray(mealMoments) && mealMoments.length) return mealLabel(mealMoments[0]);
+  return '';
+}
+
+/** Solo hay dos dibujos: cápsula para CAPSULE y tableta para el resto. */
+export function imageKind(form) {
+  return form === 'CAPSULE' ? 'capsule' : 'tablet';
+}
+
+/** Paso de `GET /medicines`. `pictureFor` recibe la forma y devuelve la imagen. */
+export function medicineFromStep(step, pictureFor) {
+  return {
+    id: step?.medicineId || '',
+    name: step?.name || '',
+    dose: step?.dose || '',
+    strength: step?.strength || '',
+    time: clockLabel(step?.hours, step?.mealMoments),
+    image: pictureFor(step?.form),
+    prescriptionId: step?.prescriptionId || null,
+    stepNumber: step?.stepNumber ?? null,
+    totalSteps: step?.totalSteps ?? null,
+    phrases: step?.message?.phrases || [],
+    audioUrl: step?.message?.audioUrl || null
+  };
+}
+
+/** Toma de `GET /doses/current`. Trae `dateTime`, que es lo que pide `POST /doses`. */
+export function medicineFromDose(dose, pictureFor) {
+  return {
+    id: dose?.medicineId || '',
+    name: dose?.name || '',
+    dose: dose?.dose || '',
+    strength: '',
+    time: dose?.mealMoment ? mealLabel(dose.mealMoment) : clockFromLocalDateTime(dose?.dateTime),
+    image: pictureFor(dose?.form),
+    dateTime: dose?.dateTime || '',
+    mealMoment: dose?.mealMoment || null
+  };
+}
+
+/**
+ * `GET /doses` → los registros que dibuja la pantalla del historial.
+ * `WITHOUT_REGISTRATION` se muestra como "sin registro": no afirma que no se la haya tomado.
+ */
+export function historyFromApi(payload) {
+  const doses = Array.isArray(payload?.doses) ? payload.doses : [];
+  return doses.map(dose => ({
+    id: dose?.medicineId || '',
+    name: dose?.medicineName || '',
+    dose: dose?.dose || '',
+    date: dose?.date || '',
+    scheduledAt: dose?.scheduledAt || '',
+    at: dose?.administeredAt || null,
+    status: dose?.administeredAt ? 'taken' : 'missed'
+  }));
+}
+
+/** Una toma se identifica por medicina y hora: la misma medicina puede tocar dos veces al día. */
+export function doseKey(medicine) {
+  return `${medicine?.id || ''}|${medicine?.dateTime || ''}`;
+}

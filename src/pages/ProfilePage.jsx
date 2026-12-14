@@ -66,7 +66,7 @@ export default function ProfilePage({
               setEditingPhone(!editingPhone);
               setTimeout(() => phoneInput.current?.focus(), 0);
             }}>{editingPhone ? 'Listo' : 'Cambiar número'}</Button></section></div>
-      <div className="profile-right-column"><section className="profile-section profile-history-section"><h2><Icon name="history" size={35} />Historial de tomas</h2><p>Consulta tus últimos medicamentos registrados.</p><div className="profile-recent-records">{recent.length ? recent.map(record => <div className="profile-recent-row" key={`${record.date}-${record.id}`}><Icon name="check" size={20} /><div><strong>{medicines.find(med => med.id === record.id)?.name}</strong><span>{new Date(record.at).toLocaleString('es-CO', {
+      <div className="profile-right-column"><section className="profile-section profile-history-section"><h2><Icon name="history" size={35} />Historial de tomas</h2><p>Consulta tus últimos medicamentos registrados.</p><div className="profile-recent-records">{recent.length ? recent.map(record => <div className="profile-recent-row" key={`${record.date}-${record.id}`}><Icon name="check" size={20} /><div><strong>{record.name || medicines.find(med => med.id === record.id)?.name}</strong><span>{new Date(record.at).toLocaleString('es-CO', {
                       day: 'numeric',
                       month: 'short',
                       hour: 'numeric',

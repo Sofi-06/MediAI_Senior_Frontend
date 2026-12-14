@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { medicines } from '../data/medicines';
+import { medicines as demoMedicines } from '../data/medicines';
 import { paths } from '../config/routes';
+import { backendReady } from '../config/backend';
 import { readProfile, readRecords, persistProfile, persistRecords } from '../services/storage';
 import { generateDemoRecords } from '../data/demoHistory';
 import { mergeHistory, filterHistory } from '../utils/history';
 import { readHistoryDays } from '../utils/navigation';
+import { doseKey, historyFromApi } from '../services/mappers';
+import { pictureFor } from '../utils/medicineImage';
+import { confirmPrescription, loadCurrentDoses, loadDoseHistory, loadTreatment, registerDose } from '../services/backend';
+import { readPhoto } from '../services/prescription';
+import { ApiError } from '../services/api';
+import { logout } from '../services/auth';
 const todayKey = () => new Date().toLocaleDateString('en-CA');
+const errorText = (error, fallback) => (error instanceof ApiError || error instanceof Error ? error.message : fallback);
 export default function useAppState() {
   const [page, setPage] = useState(() => Object.keys(paths).find(key => paths[key] === window.location.pathname) || 'home');
   const [records, setRecords] = useState(readRecords);
@@ -17,6 +25,12 @@ export default function useAppState() {
   const [preview, setPreview] = useState(null);
   const [profilePanel, setProfilePanel] = useState(null);
   const [profile, setProfile] = useState(readProfile);
+  const [medicines, setMedicines] = useState(demoMedicines);
+  const [doses, setDoses] = useState([]);
+  const [doseMessage, setDoseMessage] = useState('');
+  const [apiHistory, setApiHistory] = useState(null);
+  const [takenNow, setTakenNow] = useState(() => new Set());
+  const [reading, setReading] = useState(null);
   const name = profile.name;
   const [demoRecords] = useState(generateDemoRecords);
   const [historyDays, setHistoryDays] = useState(readHistoryDays);
@@ -25,10 +39,84 @@ export default function useAppState() {
   const contentRef = useRef(null);
   const taken = records.filter(record => record.date === todayKey());
   const next = medicines.find(med => !taken.some(record => record.id === med.id));
-  const current = medicines.find(med => med.id === selectedId) || next;
-  const done = med => taken.some(record => record.id === med.id);
-  const allHistory = mergeHistory(records, demoRecords);
-  const historyRecords = filterHistory(allHistory, historyDays, selectedId);
+  const current = backendReady ? doses[0] || null : medicines.find(med => med.id === selectedId) || next;
+  // Lo que ya se marcó hoy, según el historial del backend.
+  const takenToday = new Set((apiHistory || [])
+    .filter(record => record.date === todayKey() && record.status === 'taken')
+    .map(record => record.id));
+  const done = med => {
+    if (!med) return false;
+    // Una toma se compara por su hora programada: la misma medicina puede tocar dos veces al día.
+    if (med.dateTime) {
+      if (takenNow.has(doseKey(med))) return true;
+      return (apiHistory || []).some(record => record.status === 'taken' && record.scheduledAt === med.dateTime);
+    }
+    return takenToday.has(med.id) || taken.some(record => record.id === med.id);
+  };
+  const allHistory = apiHistory ?? mergeHistory(records, demoRecords);
+  // El backend ya filtra por días; acá solo queda el filtro por medicina.
+  const historyRecords = apiHistory
+    ? selectedId ? apiHistory.filter(record => record.id === selectedId) : apiHistory
+    : filterHistory(allHistory, historyDays, selectedId);
+  const historyFromBackend = Boolean(apiHistory);
+  function refreshHistory() {
+    if (!backendReady) return;
+    loadDoseHistory(historyDays)
+      .then(payload => setApiHistory(historyFromApi(payload)))
+      .catch(() => {
+        // Se queda el historial que ya está en pantalla.
+      });
+  }
+  async function refreshDoses() {
+    try {
+      const currentDoses = await loadCurrentDoses(pictureFor);
+      setDoses(currentDoses.doses);
+      setDoseMessage(currentDoses.phrases[0] || '');
+    } catch {
+      // Se queda lo que ya está en pantalla.
+    }
+  }
+  useEffect(() => {
+    if (!backendReady) return;
+    let cancelled = false;
+    loadDoseHistory(historyDays)
+      .then(payload => {
+        if (!cancelled) setApiHistory(historyFromApi(payload));
+      })
+      .catch(() => {
+        // Sin respuesta del backend se queda el historial de ejemplo.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [historyDays]);
+  useEffect(() => {
+    if (!backendReady) return;
+    let cancelled = false;
+    async function load() {
+      try {
+        const steps = await loadTreatment(pictureFor);
+        // Mientras GET /medicines no mande el nombre de la medicina, la lista sigue con los datos
+        // de ejemplo: una fila sin nombre no se le puede mostrar a nadie.
+        if (!cancelled && steps.length && steps.every(step => step.name)) setMedicines(steps);
+      } catch {
+        // Sin respuesta del backend se queda la lista de ejemplo.
+      }
+      try {
+        const currentDoses = await loadCurrentDoses(pictureFor);
+        if (!cancelled) {
+          setDoses(currentDoses.doses);
+          setDoseMessage(currentDoses.phrases[0] || '');
+        }
+      } catch {
+        // Igual: la pantalla muestra su texto de siempre.
+      }
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   useEffect(() => {
     window.dispatchEvent(new Event('mediai:page-change'));
   }, [page, readStep, history, historyDays, selectedId, records, profile]);
@@ -41,6 +129,7 @@ export default function useAppState() {
       setReadStep('upload');
       setPreview(null);
       setProfilePanel(null);
+      setReading(null);
     };
     window.addEventListener('popstate', pop);
     return () => window.removeEventListener('popstate', pop);
@@ -52,6 +141,8 @@ export default function useAppState() {
   }, [notice]);
   useEffect(() => {
     if (readStep !== 'processing') return;
+    // Con el backend conectado la lectura responde sola; el temporizador es solo para la demostración.
+    if (backendReady && !example) return;
     const timer = setTimeout(() => {
       setReadStep(example ? 'confirm' : 'error');
       if (!example) {
@@ -65,12 +156,15 @@ export default function useAppState() {
     if (preview) URL.revokeObjectURL(preview);
   }, [preview]);
   function navigate(destination, medId = null, showHistory = false) {
+    // Salir del perfil con "Cerrar sesión" pasa por aquí: si hay sesión de Cognito, se cierra.
+    if (destination === 'login' && backendReady) logout();
     setSelectedId(medId);
     setPage(destination);
     setHistory(showHistory);
     setProfilePanel(null);
     setPreview(null);
     setReadStep('upload');
+    setReading(null);
     const params = new URLSearchParams();
     if (medId) params.set('medicamento', medId);
     if (showHistory) {
@@ -84,8 +178,21 @@ export default function useAppState() {
     });
     setTimeout(() => contentRef.current?.focus(), 0);
   }
-  function markTaken(med) {
+  async function markTaken(med) {
     if (done(med)) return;
+    // Una toma del backend se marca con la medicina y la hora que entregó GET /doses/current.
+    if (med?.dateTime) {
+      try {
+        await registerDose(med.id, med.dateTime);
+        setTakenNow(value => new Set(value).add(doseKey(med)));
+        setNotice(`${med.name}: toma registrada. ¡Muy bien, ${name.split(' ')[0]}!`);
+        await refreshDoses();
+        refreshHistory();
+      } catch (error) {
+        setNotice(errorText(error, 'No pudimos registrar la toma. Inténtalo de nuevo.'));
+      }
+      return;
+    }
     const updated = [...records, {
       id: med.id,
       date: todayKey(),
@@ -126,6 +233,44 @@ export default function useAppState() {
       setNotice('No se pudieron guardar los cambios. Prueba con una foto más pequeña.');
     }
   }
+  async function sendPhoto(file) {
+    setReading(null);
+    try {
+      const result = await readPhoto(file, attempts + 1);
+      const outcome = result.reading?.outcome;
+      if (outcome === 'LEGIBLE') {
+        setReading({
+          ...result,
+          phrases: result.reading?.message?.phrases || [],
+          // La API manda nombre, dosis y forma; acá se les pone la imagen de la forma.
+          medicines: (result.reading?.medicines || []).map((medicine, index) => ({
+            id: `${medicine.name || 'medicina'}-${index}`,
+            name: medicine.name || '',
+            dose: medicine.dose || '',
+            image: pictureFor(medicine.form)
+          })),
+          question: false
+        });
+        setReadStep('confirm');
+        return;
+      }
+      // RETAKE_PHOTO deja la tarjeta de reintento; ASK_FOR_HELP, la de la farmacia.
+      // Las frases de la respuesta explican el motivo ("La foto salió oscura").
+      setReading({
+        ...result,
+        phrases: result.reading?.message?.phrases || [],
+        question: false
+      });
+      setAttempts(outcome === 'ASK_FOR_HELP' ? 2 : 1);
+      setPreview(null);
+      setReadStep('error');
+    } catch (error) {
+      setPreview(null);
+      setAttempts(value => value + 1);
+      setReadStep('error');
+      setNotice(errorText(error, 'No pudimos leer la fórmula. Inténtalo de nuevo.'));
+    }
+  }
   function selectPhoto(file) {
     if (!file) return;
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
@@ -139,6 +284,38 @@ export default function useAppState() {
     setExample(false);
     setPreview(URL.createObjectURL(file));
     setReadStep('processing');
+    if (backendReady) sendPhoto(file);
+  }
+  async function confirmReading(answer = null) {
+    if (!reading?.prescriptionId) {
+      setPreview(null);
+      setReadStep('deleted');
+      return;
+    }
+    try {
+      const response = await confirmPrescription(reading.prescriptionId, { answer });
+      const outcome = response?.outcome;
+      // ASK_CHANGE no guarda nada: pregunta si el médico cambió la fórmula y espera "Sí" o "No".
+      if (outcome === 'ASK_CHANGE') {
+        const phrases = response?.message?.phrases || [];
+        setReading(value => (value ? {
+          ...value,
+          phrases,
+          question: true
+        } : value));
+        // La pregunta queda de título en la tarjeta: no hace falta repetirla en el aviso.
+        return;
+      }
+      setReading(null);
+      setPreview(null);
+      setReadStep('deleted');
+      if (outcome === 'CONFIRMED' || outcome === 'ALREADY_SAVED') {
+        await refreshDoses();
+        refreshHistory();
+      }
+    } catch (error) {
+      setNotice(errorText(error, 'No pudimos guardar la receta. Inténtalo de nuevo.'));
+    }
   }
   useEffect(() => {
     if (page !== 'splash') return;
@@ -154,10 +331,12 @@ export default function useAppState() {
   }
   function exampleFormula() {
     setExample(true);
+    setReading(null);
     setPreview(null);
     setReadStep('processing');
   }
   function reviewAgain() {
+    setReading(null);
     setPreview(null);
     setReadStep(window.matchMedia('(max-width: 760px)').matches ? 'camera' : 'upload');
   }
@@ -172,6 +351,11 @@ export default function useAppState() {
     profilePanel,
     profile,
     name,
+    medicines,
+    doses,
+    doseMessage,
+    reading,
+    historyFromBackend,
     historyDays,
     selectedId,
     fileRef,
@@ -188,6 +372,7 @@ export default function useAppState() {
     updateHistoryFilter,
     saveProfile,
     selectPhoto,
+    confirmReading,
     startFormula,
     exampleFormula,
     reviewAgain,

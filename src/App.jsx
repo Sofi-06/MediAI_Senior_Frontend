@@ -1,4 +1,3 @@
-import { medicines } from './data/medicines';
 import useAppState from './hooks/useAppState';
 import AppLayout from './components/layout/AppLayout';
 import Toast from './components/feedback/Toast';
@@ -15,6 +14,8 @@ import { useContext } from 'react';
 import { AccessibilityContext } from './components/accessibility/AccessibilityContext';
 export default function App() {
   const state = useAppState();
+  // La lista de medicamentos sale del hook: con el backend conectado puede venir de GET /medicines.
+  const { medicines } = state;
   const { reader } = useContext(AccessibilityContext);
   const {
     page,
@@ -39,9 +40,9 @@ export default function App() {
   return <AppLayout page={page} readStep={readStep} contentRef={contentRef} onNavigate={navigate} onBack={goBack} overlays={<>{toast}<InformationModal panel={state.profilePanel} onClose={() => state.setProfilePanel(null)} /></>}>
     {page === 'home' && <HomePage name={state.name} medicines={medicines} done={state.done} navigate={navigate} openHistory={openHistory} startFormula={state.startFormula} />}
     {page === 'medicines' && <MedicinesPage medicines={medicines} done={state.done} navigate={navigate} />}
-    {page === 'now' && <CurrentDosePage current={state.current} done={state.done} markTaken={state.markTaken} openHistory={openHistory} navigate={navigate} />}
-    {page === 'takes' && <TakesPage medicines={medicines} profile={state.profile} records={state.historyRecords} history={state.history} days={state.historyDays} selectedId={state.selectedId} next={state.next} done={state.done} onTaken={state.markTaken} onViewChange={state.changeTakesView} onDaysChange={days => state.updateHistoryFilter(days, state.selectedId)} onMedicineChange={id => state.updateHistoryFilter(state.historyDays, id)} onHistory={openHistory} onNavigate={navigate} onSpeak={reader.start} />}
+    {page === 'now' && <CurrentDosePage current={state.current} message={state.doseMessage} done={state.done} markTaken={state.markTaken} openHistory={openHistory} navigate={navigate} />}
+    {page === 'takes' && <TakesPage medicines={medicines} profile={state.profile} records={state.historyRecords} history={state.history} days={state.historyDays} selectedId={state.selectedId} next={state.next} done={state.done} onTaken={state.markTaken} onViewChange={state.changeTakesView} onDaysChange={days => state.updateHistoryFilter(days, state.selectedId)} onMedicineChange={id => state.updateHistoryFilter(state.historyDays, id)} onHistory={openHistory} onNavigate={navigate} onSpeak={reader.start} historyDemo={!state.historyFromBackend} />}
     {page === 'profile' && <ProfilePage profile={state.profile} records={state.allHistory} medicines={medicines} onSave={state.saveProfile} onHistory={openHistory} onNavigate={navigate} onNotice={setNotice} />}
-    {page === 'upload' && <PrescriptionPage medicines={medicines} readStep={readStep} example={state.example} attempts={state.attempts} fileRef={state.fileRef} selectPhoto={state.selectPhoto} exampleFormula={state.exampleFormula} reviewAgain={state.reviewAgain} navigate={navigate} setReadStep={state.setReadStep} setPreview={state.setPreview} setProfilePanel={state.setProfilePanel} setNotice={setNotice} />}
+    {page === 'upload' && <PrescriptionPage medicines={medicines} readStep={readStep} example={state.example} attempts={state.attempts} reading={state.reading} onConfirmReading={state.confirmReading} fileRef={state.fileRef} selectPhoto={state.selectPhoto} exampleFormula={state.exampleFormula} reviewAgain={state.reviewAgain} navigate={navigate} setReadStep={state.setReadStep} setProfilePanel={state.setProfilePanel} setNotice={setNotice} />}
   </AppLayout>;
 }

@@ -10,12 +10,27 @@ import {
   DEMO_ACCOUNT, loginDemo, registerDemo, requestDemoPasswordReset,
   resetDemoPassword, passwordError
 } from '../services/authDemo';
+import { backendReady } from '../config/backend';
+import {
+  authMessage, confirmPasswordReset, confirmRegistration, login, register,
+  requestPasswordReset
+} from '../services/auth';
 
 const copy = {
   login: { title: 'Iniciar sesión', description: 'Ingresa con tu usuario y contraseña para continuar.', submit: 'Iniciar sesión' },
   register: { title: 'Crear una cuenta', description: 'Crea tu acceso a MediAI Senior.', submit: 'Registrarme' },
   forgotPassword: { title: '¿Olvidaste tu contraseña?', description: 'Ingresa el correo electrónico que usaste al registrarte.', submit: 'Recuperar contraseña' },
   reset: { title: 'Crea una nueva contraseña', description: 'Elige una contraseña que puedas recordar y mantenla privada.', submit: 'Guardar contraseña' }
+};
+
+// Con el backend conectado, los errores y las reglas de la contraseña son las de Cognito.
+const failure = error => (backendReady ? authMessage(error) : error instanceof Error ? error.message : 'No se pudo continuar. Inténtalo de nuevo.');
+const passwordProblem = value => (backendReady && value.length < 10 ? 'La contraseña necesita al menos 10 caracteres.' : passwordError(value));
+const resultTitle = {
+  registered: backendReady ? '¡Tu cuenta está lista!' : '¡Tu cuenta de prueba está lista!',
+  reset: 'Contraseña actualizada',
+  requested: backendReady ? 'Revisa tu correo' : 'Recuperación de prueba',
+  confirm: 'Confirma tu correo'
 };
 
 function AuthLink({ destination, navigate, children, ...props }) {
@@ -27,7 +42,7 @@ function AuthLink({ destination, navigate, children, ...props }) {
 }
 
 export default function LoginPage({ mode = 'login', contentRef, navigate, onLogin }) {
-  const [values, setValues] = useState({ username: '', email: '', password: '', confirmPassword: '' });
+  const [values, setValues] = useState({ username: '', email: '', password: '', confirmPassword: '', code: '' });
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [pending, setPending] = useState(false);
@@ -49,18 +64,22 @@ export default function LoginPage({ mode = 'login', contentRef, navigate, onLogi
 
   function validate() {
     const nextErrors = {};
-    if (view === 'login' || view === 'register') {
+    // Con el backend conectado la cuenta es el correo de Cognito: no hay nombre de usuario.
+    if (!backendReady && (view === 'login' || view === 'register')) {
       if (!values.username.trim()) nextErrors.username = 'Ingresa tu nombre de usuario.';
       else if (view === 'register' && !/^[a-zA-Z0-9._-]{3,30}$/.test(values.username.trim())) {
         nextErrors.username = 'Usa de 3 a 30 letras, números, puntos, guiones o guiones bajos.';
       }
     }
-    if (view === 'register' || view === 'forgotPassword') {
+    if (view === 'register' || view === 'forgotPassword' || (backendReady && view === 'login')) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) nextErrors.email = 'Ingresa un correo electrónico válido.';
+    }
+    if (backendReady && view === 'reset' && !values.code.trim()) {
+      nextErrors.code = 'Ingresa el código que te enviamos por correo.';
     }
     if (view !== 'forgotPassword') {
       if (!values.password) nextErrors.password = 'Ingresa tu contraseña.';
-      else if (creatingPassword && passwordError(values.password)) nextErrors.password = passwordError(values.password);
+      else if (creatingPassword && passwordProblem(values.password)) nextErrors.password = passwordProblem(values.password);
     }
     if (creatingPassword && (!values.confirmPassword || values.password !== values.confirmPassword)) {
       nextErrors.confirmPassword = values.confirmPassword ? 'Las contraseñas no coinciden.' : 'Confirma tu contraseña.';
@@ -73,8 +92,27 @@ export default function LoginPage({ mode = 'login', contentRef, navigate, onLogi
 
   function showResult(value) {
     setResult(value);
-    setValues(current => ({ ...current, password: '', confirmPassword: '' }));
+    setValues(current => ({ ...current, password: '', confirmPassword: '', code: '' }));
     requestAnimationFrame(() => resultRef.current?.focus());
+  }
+
+  // El código de confirmación de Cognito se pide en el mismo panel del resultado.
+  async function handleConfirmCode() {
+    if (pending) return;
+    if (!values.code.trim()) {
+      setFormError('Ingresa el código que te enviamos por correo.');
+      return;
+    }
+    setPending(true);
+    setFormError('');
+    try {
+      await confirmRegistration({ email: values.email, code: values.code });
+      showResult('registered');
+    } catch (error) {
+      setFormError(failure(error));
+    } finally {
+      setPending(false);
+    }
   }
 
   async function handleSubmit(event) {
@@ -84,21 +122,33 @@ export default function LoginPage({ mode = 'login', contentRef, navigate, onLogi
     setFormError('');
     try {
       if (view === 'login') {
-        await loginDemo(values);
+        if (backendReady) await login({ email: values.email, password: values.password });
+        else await loginDemo(values);
         onLogin();
       } else if (view === 'register') {
-        await registerDemo(values);
-        showResult('registered');
+        if (backendReady) {
+          await register({ email: values.email, password: values.password });
+          showResult('confirm');
+        } else {
+          await registerDemo(values);
+          showResult('registered');
+        }
       } else if (view === 'forgotPassword') {
-        setResetToken(await requestDemoPasswordReset(values.email));
+        if (backendReady) {
+          await requestPasswordReset(values.email);
+          setResetToken('cognito');
+        } else {
+          setResetToken(await requestDemoPasswordReset(values.email));
+        }
         showResult('requested');
       } else {
-        await resetDemoPassword(resetToken, values.password);
+        if (backendReady) await confirmPasswordReset({ email: values.email, code: values.code, password: values.password });
+        else await resetDemoPassword(resetToken, values.password);
         setResetToken(null);
         showResult('reset');
       }
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : 'No se pudo continuar. Inténtalo de nuevo.');
+      setFormError(failure(error));
       requestAnimationFrame(() => errorRef.current?.focus());
     } finally {
       setPending(false);
@@ -132,10 +182,32 @@ export default function LoginPage({ mode = 'login', contentRef, navigate, onLogi
       <section className="auth-card" aria-labelledby="auth-title">
         {result ? <div className="auth-result" ref={resultRef} tabIndex={-1}>
           <span className="auth-status-icon"><Icon name={result === 'requested' ? 'mail' : 'check'} size={32} /></span>
-          <h1 id="auth-title">{result === 'registered' ? '¡Tu cuenta de prueba está lista!' : result === 'reset' ? 'Contraseña actualizada' : 'Recuperación de prueba'}</h1>
-          {result === 'registered' && <p>Ya puedes iniciar sesión con el usuario <strong>{values.username.trim()}</strong> y la contraseña que elegiste. Tu cuenta estará disponible hasta que recargues la página.</p>}
-          {result === 'reset' && <p>Guardamos la nueva contraseña para esta demostración. Ya puedes usarla para iniciar sesión.</p>}
-          {result === 'requested' && <>
+          <h1 id="auth-title">{resultTitle[result]}</h1>
+          {result === 'registered' && (backendReady
+            ? <p>Ya puedes iniciar sesión con <strong>{values.email.trim()}</strong> y la contraseña que elegiste.</p>
+            : <p>Ya puedes iniciar sesión con el usuario <strong>{values.username.trim()}</strong> y la contraseña que elegiste. Tu cuenta estará disponible hasta que recargues la página.</p>)}
+          {result === 'reset' && (backendReady
+            ? <p>Ya puedes iniciar sesión con tu contraseña nueva.</p>
+            : <p>Guardamos la nueva contraseña para esta demostración. Ya puedes usarla para iniciar sesión.</p>)}
+          {result === 'confirm' && <>
+            <p>Te enviamos un código a <strong>{values.email.trim()}</strong>. Escríbelo para activar tu cuenta.</p>
+            {field('code', {
+              label: 'Código del correo', icon: 'mail', inputMode: 'numeric', autoComplete: 'one-time-code',
+              autoCapitalize: 'none', spellCheck: false, placeholder: '123456', maxLength: 12
+            })}
+            {formError && <p className="auth-form-error" role="alert"><Icon name="info" size={20} /><span>{formError}</span></p>}
+            <Button type="button" disabled={pending} onClick={handleConfirmCode}>{pending ? 'Un momento…' : 'Confirmar cuenta'}</Button>
+          </>}
+          {result === 'requested' && (backendReady ? <>
+            <p>Si <strong>{values.email.trim()}</strong> tiene una cuenta, te enviamos un código para cambiar la contraseña.</p>
+            <Button type="button" onClick={() => {
+              setResult('');
+              setFormError('');
+              setResetting(true);
+              requestAnimationFrame(() => formRef.current?.elements.namedItem('code')?.focus());
+            }}>Ya tengo el código</Button>
+            <button type="button" className="auth-text-link" onClick={restartRecovery}>Usar otro correo</button>
+          </> : <>
             <p>Si <strong>{values.email.trim()}</strong> corresponde a una cuenta de prueba, puedes continuar con el cambio de contraseña aquí.</p>
             <p className="auth-recovery-note">No se envían correos en esta demostración. Para probarla, usa <strong>{DEMO_ACCOUNT.email}</strong> o el correo de una cuenta que acabas de crear.</p>
             {resetToken && <Button type="button" onClick={() => {
@@ -144,7 +216,7 @@ export default function LoginPage({ mode = 'login', contentRef, navigate, onLogi
               requestAnimationFrame(() => formRef.current?.elements.namedItem('password')?.focus());
             }}>Probar cambio de contraseña</Button>}
             <button type="button" className="auth-text-link" onClick={restartRecovery}>Usar otro correo</button>
-          </>}
+          </>)}
           <AuthLink destination="login" navigate={navigate} className={`button ${result === 'requested' ? 'secondary' : 'primary'}`}>Volver a iniciar sesión</AuthLink>
         </div> : <>
           {(view === 'forgotPassword' || view === 'reset') && <span className="auth-status-icon"><Icon name="lock" size={30} /></span>}
@@ -153,20 +225,24 @@ export default function LoginPage({ mode = 'login', contentRef, navigate, onLogi
           <form ref={formRef} onSubmit={handleSubmit} noValidate aria-busy={pending}>
             <fieldset disabled={pending} className="auth-fields">
               <legend className="sr-only">{title}</legend>
-              {(view === 'login' || view === 'register') && field('username', {
+              {!backendReady && (view === 'login' || view === 'register') && field('username', {
                 label: 'Usuario', icon: 'user', autoComplete: 'username', autoCapitalize: 'none', spellCheck: false,
                 placeholder: 'Tu nombre de usuario', maxLength: 30,
                 hint: view === 'register' ? 'Entre 3 y 30 caracteres, sin espacios.' : undefined
               })}
-              {(view === 'register' || view === 'forgotPassword') && field('email', {
+              {(view === 'register' || view === 'forgotPassword' || (backendReady && view === 'login')) && field('email', {
                 label: 'Correo electrónico', icon: 'mail', type: 'email', autoComplete: 'email',
                 autoCapitalize: 'none', spellCheck: false, placeholder: 'tucorreo@ejemplo.com', maxLength: 254
+              })}
+              {backendReady && view === 'reset' && field('code', {
+                label: 'Código del correo', icon: 'mail', inputMode: 'numeric', autoComplete: 'one-time-code',
+                autoCapitalize: 'none', spellCheck: false, placeholder: '123456', maxLength: 12
               })}
               {view !== 'forgotPassword' && field('password', {
                 label: view === 'reset' ? 'Nueva contraseña' : 'Contraseña', icon: 'lock', type: 'password',
                 autoComplete: creatingPassword ? 'new-password' : 'current-password', maxLength: 128,
                 placeholder: creatingPassword ? 'Crea tu contraseña' : 'Tu contraseña',
-                hint: creatingPassword ? 'Al menos 8 caracteres, una letra y un número.' : undefined
+                hint: creatingPassword ? (backendReady ? 'Al menos 10 caracteres.' : 'Al menos 8 caracteres, una letra y un número.') : undefined
               })}
               {creatingPassword && field('confirmPassword', {
                 label: 'Confirmar contraseña', icon: 'lock', type: 'password', autoComplete: 'new-password',
@@ -190,7 +266,7 @@ export default function LoginPage({ mode = 'login', contentRef, navigate, onLogi
       <aside className="auth-demo" aria-label="Información de la demostración">
         <Icon name="info" size={20} />
         <div>
-          {mode === 'login' ? <>
+          {mode === 'login' ? (backendReady ? <p><strong>Conectado al servidor.</strong> Entra con el correo y la contraseña de tu cuenta.</p> : <>
             <div className="auth-demo-heading"><strong>Modo demostración</strong>
             <button type="button" className="auth-text-link" aria-label="Completar datos de prueba" disabled={pending} onClick={() => {
               setValues({ username: DEMO_ACCOUNT.username, password: DEMO_ACCOUNT.password, email: '', confirmPassword: '' });
@@ -200,7 +276,7 @@ export default function LoginPage({ mode = 'login', contentRef, navigate, onLogi
             }}>Usar datos de prueba</button>
             </div>
             <p>Usuario: <b>{DEMO_ACCOUNT.username}</b> · Clave inicial: <b>{DEMO_ACCOUNT.password}</b></p>
-          </> : <p><strong>Demostración.</strong> Datos ficticios; se borran al recargar. No se envían correos.</p>}
+          </>) : <p><strong>Demostración.</strong> Datos ficticios; se borran al recargar. No se envían correos.</p>}
         </div>
       </aside>
     </div>

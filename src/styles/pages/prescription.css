@@ -194,6 +194,13 @@
   font-weight: 400;
   font-size: calc((18px - 2pt) * var(--a11y-text-scale,1));
 }
+/* La lectura del backend llega como frases: se muestran completas y pueden ocupar dos líneas. */
+.confirm-medicines.is-phrases>div {
+  align-items: flex-start;
+}
+.confirm-medicines.is-phrases strong {
+  white-space: normal;
+}
 
 .example-caption {
   font-size: calc(11px * var(--a11y-text-scale,1));

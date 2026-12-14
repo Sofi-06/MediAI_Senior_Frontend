@@ -29,6 +29,34 @@ La captura tiene una vista de cámara con encuadre, galería, disparador y flash
 
 Verificación: `npm run lint` y `npm run build`. El hosting de producción debe reenviar las rutas de la aplicación a `index.html`.
 
+## Conectar con el backend
+
+Con los datos de ejemplo la aplicación funciona sola. Cuando se completa `.env.local`, el acceso y los medicamentos vienen del backend (Java, AWS SAM y Cognito).
+
+1. Copia `.env.example` como `.env.local` y completa cada valor con las salidas del despliegue del backend:
+
+| Variable | Salida del despliegue |
+|---|---|
+| `VITE_API_URL` | `UrlApi` |
+| `VITE_AWS_REGION` | `RegionAws` |
+| `VITE_COGNITO_USER_POOL_ID` | `UserPoolId` |
+| `VITE_COGNITO_CLIENT_ID` | `ClienteWebId` |
+
+2. Despliega el backend con `--parameter-overrides OrigenPWA=http://localhost:5173`. Así el navegador puede llamar la API desde el servidor de desarrollo sin proxy, porque CORS ya permite ese origen.
+
+3. `npm run dev` y abre `http://localhost:5173`.
+
+Rutas que usa el frontend: `GET /medicines`, `GET /doses/current`, `POST /doses`, `GET /doses?days=`, `GET /prescriptions/upload-url`, `POST /prescriptions/{id}/reading` y `POST /prescriptions/{id}/confirmation`. Todas llevan `Authorization: Bearer` y `X-Time-Zone` con la zona horaria del navegador.
+
+Con el backend conectado:
+
+- El acceso es con el correo y la contraseña de Cognito. Al registrarse hay que escribir el código que llega al correo.
+- Las fotos se convierten a JPEG de menos de 3,5 MB antes de subirlas: el backend solo acepta ese formato y ese tamaño.
+- El historial de tomas sale de `GET /doses`: las tomas marcadas y las que quedaron sin registro. Una toma solo cuenta como sin registro cuando ya cerró su margen de una hora.
+- El perfil sigue en `localStorage`, porque el backend no tiene esa ruta.
+
+`sam local start-api` no incluye el autorizador de Cognito, así que las rutas protegidas responden 401 en local. Para desarrollo se usa la API desplegada, o se define `VITE_API_URL=/api` con `VITE_DEV_API_PROXY` para que Vite reenvíe las llamadas a otro servidor.
+
 ## Estructura del frontend
 
 ```text
