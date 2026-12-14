@@ -14,7 +14,7 @@ export default function HomePage({
   return <>
           <Header variant="home" onNavigate={navigate} onHistory={openHistory} />
           <PageReaderControls />
-          <div className="home-heading"><h1>¡Hola, {name.split(' ')[0]}!</h1><p>Aquí puedes gestionar tus<br className="mobile-only" /> medicamentos y tomas.</p><img className="home-bottle-mobile" src={bottle} alt="" /></div>
+          <div className="home-heading"><h1>{name ? `¡Hola, ${name.split(' ')[0]}!` : '¡Hola!'}</h1><p>Aquí puedes gestionar tus<br className="mobile-only" /> medicamentos y tomas.</p><img className="home-bottle-mobile" src={bottle} alt="" /></div>
           <div className="action-grid">
             <button className="action-card action-now" onClick={() => navigate('now')}><Icon name="calendar" size={56} /><strong>¿Qué me toca<br />ahora?</strong><Icon name="arrow" size={27} /></button>
             <button className="action-card action-scan" onClick={startFormula}><Icon name="camera" size={56} /><span><strong>Leer mi fórmula</strong><span>Toma una foto y recibe<br />instrucciones claras</span></span><Icon name="arrow" size={27} /></button>
