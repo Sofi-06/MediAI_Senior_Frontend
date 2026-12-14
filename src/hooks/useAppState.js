@@ -137,8 +137,10 @@ export default function useAppState() {
       });
       // Antes de la próxima toma no hay otra pendiente: si empieza mañana, hoy no toca ninguna.
       // Un backend anterior no manda `nextDose` y ahí solo queda el horario.
+      // Después de la última toma del tratamiento tampoco hay ninguna, aunque el horario siga.
       const isAhead = dose => !elapsed(dose.dateTime)
-        && (med.nextDose === undefined || Boolean(med.nextDose && dose.dateTime >= med.nextDose.dateTime));
+        && (med.nextDose === undefined || Boolean(med.nextDose && dose.dateTime >= med.nextDose.dateTime))
+        && (!med.lastDose || dose.dateTime <= med.lastDose);
       dayDoses.forEach(dose => {
         const record = historyToday.find(item => item.id === dose.id && item.scheduledAt === dose.dateTime);
         const open = doses.some(item => item.id === dose.id && item.dateTime === dose.dateTime);

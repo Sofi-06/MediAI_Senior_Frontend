@@ -162,6 +162,8 @@ export function medicineFromStep(step, pictureFor, now = new Date()) {
     strength: step?.strength || '',
     time: treatmentTime(step, now),
     nextDose: step?.nextDose,
+    // Última toma del tratamiento: ese día `hours` puede traer horas posteriores. Un backend anterior no la manda.
+    lastDose: step?.lastDose || null,
     // El horario completo: la lista de tomas de hoy necesita todas las horas, no solo la primera.
     hours: Array.isArray(step?.hours) ? step.hours : [],
     mealMoments: Array.isArray(step?.mealMoments) ? step.mealMoments : [],

@@ -59,7 +59,7 @@ Con el backend conectado:
 - El historial de tomas sale de `GET /doses`: las tomas marcadas y las que quedaron sin registro. Una toma solo cuenta como sin registro cuando ya cerró su margen de una hora.
 - Al confirmar una fórmula, la aplicación puede preguntar cuándo es la primera toma (`ASK_FIRST_DOSE`): **Ahora** o **Elegir otra hora**. Una hora que hoy ya pasó es la de mañana. Se envía en `firstDoseAt`, en el reloj de la persona y sin zona.
 - La hora de cada medicina es su próxima toma (`nextDose`). Si no tiene, se muestra la frecuencia de la fórmula o «Sin hora fija». Con un backend que no manda `nextDose` queda la primera hora del día.
-- **Tomas** muestra una fila por cada toma de hoy. Solo se puede marcar la que está abierta en el servidor (`GET /doses/current`).
+- **Tomas** muestra una fila por cada toma de hoy. Solo se puede marcar la que está abierta en el servidor (`GET /doses/current`). El último día del tratamiento no se muestran horas posteriores a la última toma (`lastDose`).
 - Al volver a la aplicación se recargan medicinas, tomas e historial, para que «Mañana» no quede viejo de un día para otro.
 - El perfil sigue en `localStorage`, porque el backend no tiene esa ruta.
 
