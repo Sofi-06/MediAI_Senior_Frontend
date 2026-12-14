@@ -16,10 +16,12 @@
   display: grid;
   grid-template-columns: minmax(0, 500px);
   gap: 30px;
-  max-width: 1030px;
+  max-width: 500px;
   align-items: start;
 
-  justify-content: center;}
+  justify-content: center;
+  margin-inline: auto;
+}
 
 
 .upload-card {
@@ -230,6 +232,7 @@
   max-width: 500px;
   gap: 25px;
   justify-content: center;
+  margin-inline: auto;
 }
 
 .error-layout>.flow-card {
