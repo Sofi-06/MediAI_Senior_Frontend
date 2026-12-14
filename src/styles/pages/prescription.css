@@ -18,7 +18,9 @@
   gap: 30px;
   max-width: 1030px;
   align-items: start;
-}
+
+  justify-content: center;}
+
 
 .upload-card {
   padding: 10px 0 0;
