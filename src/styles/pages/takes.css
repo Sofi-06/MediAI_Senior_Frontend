@@ -390,6 +390,13 @@
   color: #fff;
 }
 
+.today-dose-note {
+  grid-column: 1 / -1;
+  font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
+  line-height: 1.35;
+  color: #5c6b64;
+}
+
 .takes-side-column {
   display: flex;
   flex-direction: column;
