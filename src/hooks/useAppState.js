@@ -97,6 +97,16 @@ export default function useAppState() {
       // Se queda lo que ya está en pantalla.
     }
   }
+  // Después de guardar una fórmula hay medicinas nuevas: se vuelve a pedir la lista al backend.
+  async function refreshMedicines() {
+    if (!backendReady) return;
+    try {
+      const steps = await loadTreatment(pictureFor);
+      setMedicines(steps);
+    } catch {
+      // Se queda la lista que ya está en pantalla.
+    }
+  }
   useEffect(() => {
     if (!backendReady) return;
     let cancelled = false;
@@ -330,6 +340,7 @@ export default function useAppState() {
       setPreview(null);
       setReadStep('deleted');
       if (outcome === 'CONFIRMED' || outcome === 'ALREADY_SAVED') {
+        await refreshMedicines();
         await refreshDoses();
         refreshHistory();
       }
