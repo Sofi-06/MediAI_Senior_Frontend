@@ -14,7 +14,7 @@
 
 .upload-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 500px);
   gap: 30px;
   max-width: 1030px;
   align-items: start;
@@ -208,10 +208,6 @@
   margin-top: 10px;
 }
 
-.desktop-confirm .flow-card {
-  max-width: none;
-}
-
 .deleted-card {
   min-height: 580px;
 }
@@ -252,20 +248,6 @@
 
 .error-card h2 {
   margin-top: 10px;
-}
-
-.error-layout .pharmacy-card>p {
-  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
-}
-
-.error-layout .privacy-note {
-  padding: 13px;
-  margin-top: 18px;
-  gap: 10px;
-}
-
-.error-layout .privacy-note p {
-  font-size: calc((16px - 2pt) * var(--a11y-text-scale,1));
 }
 
 .error-layout .flow-buttons {
@@ -663,9 +645,7 @@
     width: 170px;
     height: 160px;
   }
-  .error-layout .privacy-note p {
-    font-size: calc(13px * var(--a11y-text-scale,1));
-  }
+
 }
 
 @media(max-width:760px) {
@@ -823,9 +803,6 @@
     background: none;
     min-height: 0;
   }
-  .error-layout>.inactive-error {
-    display: none;
-  }
   .error-layout .document-art {
     width: 220px;
     height: 220px;
@@ -840,20 +817,7 @@
     max-width: 330px;
     margin-top: 30px;
   }
-  .error-layout .pharmacy-art {
-    width: 238px;
-    height: 210px;
-    margin-bottom: 18px;
-  }
-  .error-layout .pharmacy-card>p {
-    font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
-    line-height: 1.35;
-    margin-top: 18px;
-  }
-  .pharmacy-card>p>span {
-    display: block;
-    margin-top: 23px;
-  }
+
   .error-layout .flow-buttons {
     gap: 16px;
     padding-top: 25px;
@@ -861,9 +825,7 @@
   .error-layout .flow-buttons .button {
     font-size: calc((22px - 2pt) * var(--a11y-text-scale,1));
   }
-  .error-layout .mobile-only.button {
-    display: flex!important;
-  }
+
   .processing-card {
     margin: 20px auto 0;
   }
@@ -972,10 +934,7 @@
     height: 200px;
     margin-bottom: 23px;
   }
-  .error-layout .pharmacy-art {
-    width: 210px;
-    height: 180px;
-  }
+
   .deleted-card>p {
     font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
   }
@@ -1025,10 +984,7 @@
     height: 175px;
     margin-bottom: 20px;
   }
-  .error-layout .pharmacy-art {
-    width: 185px;
-    height: 160px;
-  }
+
   .error-layout .flow-card>p {
     margin-top: 22px;
     font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
