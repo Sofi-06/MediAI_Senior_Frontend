@@ -1,8 +1,5 @@
 .full-medicine-list {
   max-width: 790px;
-}
-
-.full-medicine-list:has(.medication-empty-panel) {
   margin-inline: auto;
 }
 
