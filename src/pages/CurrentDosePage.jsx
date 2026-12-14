@@ -20,6 +20,6 @@ export default function CurrentDosePage({
         </> : state === 'error' ? <>
           <h2>No pudimos consultar tus tomas</h2><p>Revisa tu conexión e inténtalo de nuevo.</p><Button icon="calendar" onClick={() => navigate('takes')}>Ver mis tomas</Button>
         </> : <>
-          <h2>Aún no registras tomas de hoy</h2><p>Cuando registres una toma, aquí verás el resumen del día.</p><Button icon="calendar" onClick={() => navigate('takes')}>Ver mis tomas</Button>
+          <h2>Aún no registras tomas de hoy</h2><p>{message || 'Cuando registres una toma, aquí verás el resumen del día.'}</p><Button icon="calendar" onClick={() => navigate('takes')}>Ver mis tomas</Button>
         </>}</section></>;
 }
