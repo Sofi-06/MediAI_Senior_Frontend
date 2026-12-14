@@ -141,11 +141,25 @@ export default function useAppState() {
       state: DOSE_EMPTY
     };
   })();
-  // Tomas de hoy que ya cerraron su ventana y quedaron sin registro: no se pueden marcar.
+  // Tomas de hoy que la app no deja marcar: la ventana ya cerró, o el servidor no ofrece
+  // ninguna toma abierta de ese medicamento ahora. Marcar sin una toma abierta no llega al servidor.
   const closedTakes = todayRecords.filter(record => record.status !== 'taken' && closedDose(record.scheduledAt)).filter(record => !doses.some(dose => dose.id === record.id)).map(record => ({
     id: record.id,
-    time: clockFromLocalDateTime(record.scheduledAt)
+    time: clockFromLocalDateTime(record.scheduledAt),
+    reason: 'closed'
   }));
+  if (backendReady && dosesReady && !dosesFailed) {
+    medicines.forEach(med => {
+      const abierta = doses.some(dose => dose.id === med.id);
+      const tomada = todayRecords.some(record => record.id === med.id && record.status === 'taken');
+      const cerrada = closedTakes.some(take => take.id === med.id);
+      if (!abierta && !tomada && !cerrada) closedTakes.push({
+        id: med.id,
+        time: med.time,
+        reason: 'none'
+      });
+    });
+  }
   const allHistory = apiHistory ?? mergeHistory(records, demoRecords);
   // El backend ya filtra por días; acá solo queda el filtro por medicina.
   const historyRecords = apiHistory
