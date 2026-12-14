@@ -548,6 +548,20 @@
   border-color: var(--a11y-border);
 }
 
+:root[data-a11y-theme]:not([data-a11y-theme="default"]) .medication-empty-panel {
+  background: var(--a11y-surface);
+  border-color: var(--a11y-border);
+}
+
+:root[data-a11y-theme]:not([data-a11y-theme="default"]) .medication-empty-symbol {
+  background: var(--a11y-field);
+  color: var(--a11y-accent);
+}
+
+:root[data-a11y-theme]:not([data-a11y-theme="default"]) .medication-empty-state > p {
+  color: var(--a11y-muted);
+}
+
 /* Every surface needs its own theme background before its text can inherit it. */
 :root[data-a11y-theme]:not([data-a11y-theme="default"]) :is(.medicine-row,.profile-options,.profile-toolbar,.profile-history-card,.history-day-list,.confirm-medicines>div,.skip-link) {
   background: var(--a11y-surface);
@@ -659,6 +673,11 @@
 }
 
 :root[data-a11y-theme]:not([data-a11y-theme="default"]) .editable-avatar>span>svg {
+  fill: var(--a11y-accent);
+  stroke: var(--a11y-accent);
+}
+
+:root[data-a11y-theme]:not([data-a11y-theme="default"]) .account-avatar > svg {
   fill: var(--a11y-accent);
   stroke: var(--a11y-accent);
 }

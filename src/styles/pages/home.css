@@ -3,10 +3,7 @@
 }
 
 .home-header {
-  position: absolute;
-  top: 50px;
-  right: 37px;
-  z-index: 5;
+  display: none;
 }
 
 .home-heading {
@@ -342,10 +339,20 @@
     text-align: left;
   }
   .mobile-medicines-link strong {
+    display: block;
     font-family: var(--heading-font);
     font-size: calc((21px - 2pt) * var(--a11y-text-scale,1));
     font-weight: 650;
-    white-space: nowrap;
+    white-space: normal;
+  }
+  .mobile-medicines-link > span {
+    min-width: 0;
+  }
+  .mobile-medicines-link small {
+    display: block;
+    margin-top: 4px;
+    font-size: calc(14px * var(--a11y-text-scale,1));
+    line-height: 1.4;
   }
   .mobile-medicines-link>svg:first-child {
     color: #243a42;

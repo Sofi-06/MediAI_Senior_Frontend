@@ -34,6 +34,59 @@
   outline: none;
 }
 
+.desktop-account-bar {
+  display: none;
+}
+
+@media(min-width:761px) {
+  .app-shell:not(.camera-mode) .main-content {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,45%);
+    column-gap: 24px;
+    align-content: start;
+    align-items: start;
+  }
+  .app-shell:not(.camera-mode) .main-content > *,
+  .app-shell:not(.camera-mode) .main-content > :is(.takes-page-content,.profile-page-content) > * {
+    grid-column: 1 / -1;
+  }
+  .app-shell:not(.camera-mode) .main-content > :is(.takes-page-content,.profile-page-content) {
+    display: contents;
+  }
+  .app-shell:not(.camera-mode) .main-content > :is(.home-heading,.screen-title,.upload-heading),
+  .app-shell:not(.camera-mode) .main-content > :is(.takes-page-content,.profile-page-content) > .detail-page-heading {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .app-shell:not(.camera-mode) .main-content > .desktop-account-bar {
+    position: relative;
+    z-index: 8;
+    display: flex;
+    justify-content: flex-end;
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+  .desktop-account-bar .account-actions {
+    max-width: 100%;
+  }
+  .desktop-account-bar .account-history {
+    flex-shrink: 0;
+  }
+  .desktop-account-bar .account-menu {
+    min-width: 0;
+  }
+  .desktop-account-bar .account-trigger {
+    max-width: 100%;
+  }
+  .desktop-account-bar .account-trigger > strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;

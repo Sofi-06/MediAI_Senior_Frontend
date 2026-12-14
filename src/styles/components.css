@@ -243,6 +243,51 @@
   font-size: calc((17px - 2pt) * var(--a11y-text-scale,1));
 }
 
+.medication-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 12px;
+  text-align: center;
+}
+
+.medication-empty-panel {
+  padding: 32px 24px;
+  border: 1px solid #d8eae2;
+  border-radius: 22px;
+  background: #ffffffb3;
+}
+
+.medication-empty-symbol {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background: #e1f5eb;
+  color: #00764f;
+}
+
+.medication-empty-state > h3 {
+  font-size: calc(22px * var(--a11y-text-scale,1));
+  line-height: 1.3;
+}
+
+.medication-empty-state > p {
+  max-width: 430px;
+  color: #486457;
+  font-size: calc(16px * var(--a11y-text-scale,1));
+  line-height: 1.6;
+}
+
+.medication-empty-state > .button {
+  max-width: 280px;
+  min-height: 48px;
+  margin-top: 4px;
+  font-size: calc(17px * var(--a11y-text-scale,1));
+}
+
 @keyframes pulse {
   50% {
     border-color: #00a477;

@@ -49,7 +49,7 @@ export default function ProfilePage({
   return <div className="profile-page-content">
     <Header className="profile-page-heading" title="Mi perfil"
       subtitle="Administra tu información y conoce más sobre MediAI Senior."
-      icon="user" iconSize={48} showAccount={false} />
+      icon="user" iconSize={48} />
     <form className="profile-details-form" onSubmit={submit}>
       <div className="profile-details-grid">
         <section className="profile-section personal-section" aria-labelledby="profile-personal-title">
