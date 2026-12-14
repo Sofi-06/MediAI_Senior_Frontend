@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { medicines as demoMedicines } from '../data/medicines';
 import { paths } from '../config/routes';
 import { backendReady } from '../config/backend';
@@ -13,6 +13,8 @@ import { readPhoto } from '../services/prescription';
 import { ApiError } from '../services/api';
 import { logout, signedInUser } from '../services/auth';
 const todayKey = () => new Date().toLocaleDateString('en-CA');
+// Con estas respuestas la confirmación terminó. KEPT_CURRENT también puede guardar las otras medicinas.
+const FINAL_OUTCOMES = ['CONFIRMED', 'ALREADY_SAVED', 'KEPT_CURRENT'];
 const errorText = (error, fallback) => (error instanceof ApiError || error instanceof Error ? error.message : fallback);
 export default function useAppState() {
   const [page, setPage] = useState(() => Object.keys(paths).find(key => paths[key] === window.location.pathname) || 'home');
@@ -58,9 +60,9 @@ export default function useAppState() {
   const [selectedId, setSelectedId] = useState(() => new URLSearchParams(window.location.search).get('medicamento'));
   const fileRef = useRef(null);
   const contentRef = useRef(null);
+  // Un segundo toque mientras se guarda podría marcar también la toma siguiente.
+  const saving = useRef(false);
   const taken = records.filter(record => record.date === todayKey());
-  const next = medicines.find(med => !taken.some(record => record.id === med.id));
-  const current = backendReady ? doses[0] || null : medicines.find(med => med.id === selectedId) || next;
   // Lo que ya se marcó hoy, según el historial del backend.
   const takenToday = new Set((apiHistory || [])
     .filter(record => record.date === todayKey() && record.status === 'taken')
@@ -72,21 +74,27 @@ export default function useAppState() {
       if (takenNow.has(doseKey(med))) return true;
       return (apiHistory || []).some(record => record.status === 'taken' && record.scheduledAt === med.dateTime);
     }
+    // Ya se marcó hoy, pero si le queda otra toma hoy todavía no está lista.
+    if (med.nextDose?.dateTime.slice(0, 10) === todayKey()) return false;
     return takenToday.has(med.id) || taken.some(record => record.id === med.id);
   };
+  // La pendiente más cercana. Las que no tienen hora fija van al final.
+  const doseOrder = med => med.nextDose?.dateTime || '9999';
+  const next = medicines.filter(med => !done(med))
+    .sort((a, b) => doseOrder(a).localeCompare(doseOrder(b)))[0];
+  const current = backendReady ? doses[0] || null : medicines.find(med => med.id === selectedId) || next;
   const allHistory = apiHistory ?? mergeHistory(records, demoRecords);
   // El backend ya filtra por días; acá solo queda el filtro por medicina.
   const historyRecords = apiHistory
     ? selectedId ? apiHistory.filter(record => record.id === selectedId) : apiHistory
     : filterHistory(allHistory, historyDays, selectedId);
   const historyFromBackend = Boolean(apiHistory);
-  function refreshHistory() {
-    if (!backendReady) return;
-    loadDoseHistory(historyDays)
-      .then(payload => setApiHistory(historyFromApi(payload)))
-      .catch(() => {
-        // Se queda el historial que ya está en pantalla.
-      });
+  async function refreshHistory() {
+    try {
+      setApiHistory(historyFromApi(await loadDoseHistory(historyDays)));
+    } catch {
+      // Se queda el historial que ya está en pantalla.
+    }
   }
   async function refreshDoses() {
     try {
@@ -97,16 +105,31 @@ export default function useAppState() {
       // Se queda lo que ya está en pantalla.
     }
   }
-  // Después de guardar una fórmula hay medicinas nuevas: se vuelve a pedir la lista al backend.
+  /** Devuelve la lista nueva, o una vacía si no hubo respuesta. */
   async function refreshMedicines() {
-    if (!backendReady) return;
     try {
       const steps = await loadTreatment(pictureFor);
       setMedicines(steps);
+      return steps;
     } catch {
       // Se queda la lista que ya está en pantalla.
+      return [];
     }
   }
+  // Guardar una fórmula o marcar una toma cambia las tres cosas: medicinas, tomas e historial.
+  function refreshAll() {
+    return Promise.all([refreshMedicines(), refreshDoses(), refreshHistory()]);
+  }
+  // En el celular la aplicación queda abierta de un día para otro: al volver, "Mañana" ya sería hoy.
+  const refreshOnReturn = useEffectEvent(() => {
+    if (document.visibilityState === 'visible' && !saving.current) refreshAll();
+  });
+  useEffect(() => {
+    if (!backendReady) return;
+    const onVisibilityChange = () => refreshOnReturn();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
   useEffect(() => {
     if (!backendReady) return;
     let cancelled = false;
@@ -208,18 +231,33 @@ export default function useAppState() {
     });
     setTimeout(() => contentRef.current?.focus(), 0);
   }
+  // Una toma del backend se marca con la medicina y la hora que entregó GET /doses/current.
+  async function markOnServer(med) {
+    // Las medicinas de la lista no traen esa hora: se pide la toma vigente, porque la de pantalla puede ser vieja.
+    const dose = med.dateTime ? med : (await loadCurrentDoses(pictureFor)).doses.find(item => item.id === med.id);
+    if (!dose) {
+      const updated = (await refreshMedicines()).find(item => item.id === med.id);
+      setNotice(updated?.nextDose
+        ? `Todavía no es hora de ${med.name}. Próxima toma: ${updated.time}`
+        : `No hay una toma de ${med.name} para marcar ahora.`);
+      return;
+    }
+    await registerDose(dose.id, dose.dateTime);
+    setTakenNow(value => new Set(value).add(doseKey(dose)));
+    setNotice(`${med.name}: toma registrada.${firstName ? ` ¡Muy bien, ${firstName}!` : ''}`);
+    await refreshAll();
+  }
   async function markTaken(med) {
     if (done(med)) return;
-    // Una toma del backend se marca con la medicina y la hora que entregó GET /doses/current.
-    if (med?.dateTime) {
+    if (backendReady) {
+      if (saving.current) return;
+      saving.current = true;
       try {
-        await registerDose(med.id, med.dateTime);
-        setTakenNow(value => new Set(value).add(doseKey(med)));
-        setNotice(`${med.name}: toma registrada.${firstName ? ` ¡Muy bien, ${firstName}!` : ''}`);
-        await refreshDoses();
-        refreshHistory();
+        await markOnServer(med);
       } catch (error) {
         setNotice(errorText(error, 'No pudimos registrar la toma. Inténtalo de nuevo.'));
+      } finally {
+        saving.current = false;
       }
       return;
     }
@@ -316,37 +354,49 @@ export default function useAppState() {
     setReadStep('processing');
     if (backendReady) sendPhoto(file);
   }
-  async function confirmReading(answer = null) {
+  /** `answer` responde a ASK_CHANGE y `firstDoseAt` a ASK_FIRST_DOSE. La segunda llamada repite la primera respuesta. */
+  async function confirmReading(answer = null, firstDoseAt = null) {
     if (!reading?.prescriptionId) {
       setPreview(null);
       setReadStep('deleted');
       return;
     }
+    if (saving.current) return;
+    saving.current = true;
     try {
-      const response = await confirmPrescription(reading.prescriptionId, { answer });
+      const response = await confirmPrescription(reading.prescriptionId, { answer, firstDoseAt });
       const outcome = response?.outcome;
-      // ASK_CHANGE no guarda nada: pregunta si el médico cambió la fórmula y espera "Sí" o "No".
-      if (outcome === 'ASK_CHANGE') {
+      // Estas dos no guardan nada: preguntan si el médico cambió la fórmula o cuándo es la primera toma.
+      if (outcome === 'ASK_CHANGE' || outcome === 'ASK_FIRST_DOSE') {
         const phrases = response?.message?.phrases || [];
         setReading(value => (value ? {
           ...value,
           phrases,
-          question: true
+          answer,
+          question: outcome === 'ASK_CHANGE',
+          asksFirstDose: outcome === 'ASK_FIRST_DOSE'
         } : value));
         // La pregunta queda de título en la tarjeta: no hace falta repetirla en el aviso.
+        return;
+      }
+      // Sin una respuesta conocida no se sabe si quedó guardada: no se puede dar por terminada.
+      if (!FINAL_OUTCOMES.includes(outcome)) {
+        setNotice('No pudimos guardar la receta. Inténtalo de nuevo.');
         return;
       }
       setReading(null);
       setPreview(null);
       setReadStep('deleted');
-      if (outcome === 'CONFIRMED' || outcome === 'ALREADY_SAVED') {
-        await refreshMedicines();
-        await refreshDoses();
-        refreshHistory();
-      }
     } catch (error) {
-      setNotice(errorText(error, 'No pudimos guardar la receta. Inténtalo de nuevo.'));
+      // El mensaje de un 400 es para quien programa. Acá pasa si la pregunta quedó abierta más de una hora.
+      setNotice(firstDoseAt && error.code === 'INVALID_REQUEST'
+        ? 'Esa hora ya no se puede usar. Elige otra, por favor.'
+        : errorText(error, 'No pudimos guardar la receta. Inténtalo de nuevo.'));
+      return;
+    } finally {
+      saving.current = false;
     }
+    await refreshAll();
   }
   useEffect(() => {
     if (page !== 'splash') return;

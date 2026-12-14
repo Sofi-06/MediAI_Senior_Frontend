@@ -57,6 +57,10 @@ Con el backend conectado:
 - El acceso es con el correo y la contraseña de Cognito. Al registrarse hay que escribir el código que llega al correo.
 - Las fotos se convierten a JPEG de menos de 3,5 MB antes de subirlas: el backend solo acepta ese formato y ese tamaño.
 - El historial de tomas sale de `GET /doses`: las tomas marcadas y las que quedaron sin registro. Una toma solo cuenta como sin registro cuando ya cerró su margen de una hora.
+- Al confirmar una fórmula, la aplicación puede preguntar cuándo es la primera toma (`ASK_FIRST_DOSE`): **Ahora** o **Elegir otra hora**. Una hora que hoy ya pasó es la de mañana. Se envía en `firstDoseAt`, en el reloj de la persona y sin zona.
+- La hora de cada medicina es su próxima toma (`nextDose`). Si no tiene, se muestra la frecuencia de la fórmula o «Sin hora fija». Con un backend que no manda `nextDose` queda la primera hora del día.
+- **Marcar como tomada** en Tomas registra en el servidor la toma vigente. Si todavía no toca, avisa cuál es la próxima.
+- Al volver a la aplicación se recargan medicinas, tomas e historial, para que «Mañana» no quede viejo de un día para otro.
 - El perfil sigue en `localStorage`, porque el backend no tiene esa ruta.
 
 `sam local start-api` no incluye el autorizador de Cognito, así que las rutas protegidas responden 401 en local. Para desarrollo se usa la API desplegada, o se define `VITE_API_URL=/api` con `VITE_DEV_API_PROXY` para que Vite reenvíe las llamadas a otro servidor.

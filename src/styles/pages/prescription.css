@@ -206,6 +206,44 @@
   white-space: normal;
 }
 
+.first-dose-symbol {
+  display: flex;
+  padding: 17px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: #ddf4e8;
+  color: #00774d;
+}
+
+.first-dose-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 28px;
+  font-size: calc((20px - 2pt) * var(--a11y-text-scale,1));
+}
+
+.first-dose-time input {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 18px;
+  border: 2px solid #7fbfa6;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  font-size: calc(28px * var(--a11y-text-scale,1));
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Reserva su línea para que los botones no se muevan al elegir la hora. */
+.first-dose-time strong {
+  min-height: 1.4em;
+  line-height: 1.4;
+}
+
 .example-caption {
   font-size: calc(11px * var(--a11y-text-scale,1));
   color: #618378;
