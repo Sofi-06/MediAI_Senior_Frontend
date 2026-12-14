@@ -11,7 +11,7 @@ import { pictureFor } from '../utils/medicineImage';
 import { confirmPrescription, loadCurrentDoses, loadDoseHistory, loadTreatment, registerDose } from '../services/backend';
 import { readPhoto } from '../services/prescription';
 import { ApiError } from '../services/api';
-import { logout } from '../services/auth';
+import { logout, signedInUser } from '../services/auth';
 const todayKey = () => new Date().toLocaleDateString('en-CA');
 const errorText = (error, fallback) => (error instanceof ApiError || error instanceof Error ? error.message : fallback);
 export default function useAppState() {
@@ -38,6 +38,23 @@ export default function useAppState() {
   // El historial de ejemplo es solo para la demostración sin servidor.
   const [demoRecords] = useState(() => (backendReady ? [] : generateDemoRecords()));
   const [historyDays, setHistoryDays] = useState(readHistoryDays);
+  // La identidad que se muestra es la de la sesión real: el correo con el que se entró.
+  useEffect(() => {
+    if (!backendReady) return;
+    let cancelled = false;
+    signedInUser().then(user => {
+      const email = user?.signInDetails?.loginId || user?.username || '';
+      if (!cancelled && email) setProfile(current => ({
+        ...current,
+        email
+      }));
+    }).catch(() => {
+      // Sin sesión no hay correo que mostrar.
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [selectedId, setSelectedId] = useState(() => new URLSearchParams(window.location.search).get('medicamento'));
   const fileRef = useRef(null);
   const contentRef = useRef(null);
