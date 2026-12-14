@@ -226,9 +226,10 @@
 
 .error-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  max-width: 1050px;
+  grid-template-columns: minmax(0, 500px);
+  max-width: 500px;
   gap: 25px;
+  justify-content: center;
 }
 
 .error-layout>.flow-card {
