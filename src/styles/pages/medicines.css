@@ -3,6 +3,12 @@
   margin-inline: auto;
 }
 
+@media(min-width:761px) {
+  .full-medicine-list {
+    grid-column: 1 / -1;
+  }
+}
+
 .full-medicine-list .medicine-row {
   padding: 23px;
   background: #ffffffb8;
