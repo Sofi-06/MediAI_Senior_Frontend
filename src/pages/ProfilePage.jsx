@@ -22,18 +22,34 @@ export default function ProfilePage({
     [key]: value
   }));
   const recent = records.filter(record => record.status === 'taken').slice(0, 3);
+  // El perfil no tiene botón de guardar: se guarda solo. El correo, al salir del campo, y la
+  // foto, en cuanto se elige. Si el valor no cambió, no se guarda de nuevo.
+  function persist(value) {
+    const clean = {
+      ...value,
+      email: value.email.trim().toLowerCase()
+    };
+    if (clean.email === profile.email && clean.avatar === profile.avatar) return;
+    onSave(clean);
+  }
+  function validEmail(value) {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
+      setError('');
+      return true;
+    }
+    setError('Revisa tu correo electrónico.');
+    return false;
+  }
+  function leaveEmail() {
+    if (validEmail(draft.email)) persist(draft);
+  }
   function submit(event) {
     event.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) {
-      setError('Revisa tu correo electrónico.');
+    if (!validEmail(draft.email)) {
       emailInput.current?.focus();
       return;
     }
-    setError('');
-    onSave({
-      ...draft,
-      email: draft.email.trim().toLowerCase()
-    });
+    persist(draft);
   }
   function choosePhoto(file) {
     if (!file) return;
@@ -42,7 +58,14 @@ export default function ProfilePage({
       return;
     }
     const reader = new FileReader();
-    reader.onload = () => update('avatar', reader.result);
+    reader.onload = () => {
+      const next = {
+        ...draft,
+        avatar: reader.result
+      };
+      setDraft(next);
+      persist(next);
+    };
     reader.onerror = () => onNotice('No se pudo abrir la foto. Intenta con otra imagen.');
     reader.readAsDataURL(file);
   }
@@ -66,7 +89,7 @@ export default function ProfilePage({
             <ProfileField label="Correo electrónico" icon="mail" inputRef={emailInput}
               type="email" autoComplete="email" required maxLength={254}
               value={draft.email} aria-invalid={Boolean(error)} aria-describedby={error ? 'profile-email-error' : undefined}
-              onChange={value => { update('email', value); setError(''); }} />
+              onChange={value => { update('email', value); setError(''); }} onBlur={leaveEmail} />
           </div>
         </section>
         <section className="profile-section profile-history-section" aria-labelledby="profile-history-title">
@@ -94,7 +117,6 @@ export default function ProfilePage({
       </div>
       <div className="profile-save-footer"><div>
         {error && <p className="profile-form-error" id="profile-email-error" role="alert">{error}</p>}
-        <Button type="submit" icon="check">Guardar cambios</Button>
         <span>Los cambios se guardan en este dispositivo.</span>
         <button className="profile-mobile-logout" type="button" onClick={() => onNavigate('login')}><Icon name="logout" size={19} />Cerrar sesión</button>
       </div></div>
