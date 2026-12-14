@@ -23,6 +23,8 @@ export default function FirstDoseCard({
       <label htmlFor="first-dose-clock">Hora de la primera toma</label>
       <input id="first-dose-clock" type="time" value={clock} autoFocus onChange={event => chooseClock(event.target.value)} />
       <strong role="status">{firstDose && `Será ${firstDose.startsWith(dateKey()) ? 'hoy' : 'mañana'}, ${clockFromLocalDateTime(firstDose)}`}</strong>
+      {/* Una hora que hoy ya pasó se guarda como la primera toma de mañana: se dice antes de confirmar. */}
+      {firstDose && !firstDose.startsWith(dateKey()) && <p className="first-dose-note">Esa hora ya pasó hoy: será la primera toma de mañana.</p>}
     </div>}
     <div className="flow-buttons">{choosing
       ? <><Button icon="check" disabled={!firstDose} onClick={() => onConfirm(firstDose)}>Confirmar hora</Button><Button secondary icon="back" onClick={() => setChoosing(false)}>Volver</Button></>
