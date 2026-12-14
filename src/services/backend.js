@@ -46,10 +46,14 @@ export function readPrescription(prescriptionId, attempt) {
   return api.post(`/prescriptions/${encodeURIComponent(prescriptionId)}/reading`, { attempt });
 }
 
-/** POST /prescriptions/{id}/confirmation */
-export function confirmPrescription(prescriptionId, { replacedPrescriptionId = null, answer = null } = {}) {
+/**
+ * POST /prescriptions/{id}/confirmation
+ * `firstDoseAt` es una hora local sin zona y solo se envía si existe: el backend rechaza los campos que no conoce.
+ */
+export function confirmPrescription(prescriptionId, { replacedPrescriptionId = null, answer = null, firstDoseAt = null } = {}) {
   return api.post(`/prescriptions/${encodeURIComponent(prescriptionId)}/confirmation`, {
     replacedPrescriptionId,
-    answer
+    answer,
+    ...(firstDoseAt && { firstDoseAt })
   });
 }

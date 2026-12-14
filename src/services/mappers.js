@@ -1,5 +1,6 @@
 // Traduce lo que responde la API a la forma que ya usan las pantallas.
 // Son funciones puras: no llaman a la red ni dependen del navegador.
+import { dateKey } from '../utils/dates.js';
 
 const MEAL_LABELS = {
   FASTING: 'En ayunas',
@@ -15,14 +16,14 @@ const MEAL_LABELS = {
   BEDTIME: 'Antes de dormir'
 };
 
-/** "8:00 a. m.", igual que los textos que ya muestra la aplicación. */
+/** "8:00 a. m.", igual que los textos que ya muestra la aplicación. Con espacios duros, para que no se parta en dos líneas. */
 export function formatClock(hour, minute) {
   const h = Number(hour);
   const m = Number(minute);
   if (!Number.isInteger(h) || h < 0 || h > 23) return '';
-  const suffix = h < 12 ? 'a. m.' : 'p. m.';
+  const suffix = h < 12 ? 'a.\u00a0m.' : 'p.\u00a0m.';
   const twelve = h % 12 === 0 ? 12 : h % 12;
-  return `${twelve}:${String(Number.isInteger(m) ? m : 0).padStart(2, '0')} ${suffix}`;
+  return `${twelve}:${String(Number.isInteger(m) ? m : 0).padStart(2, '0')}\u00a0${suffix}`;
 }
 
 /** "14:00:00" → "2:00 p. m." */
@@ -114,19 +115,53 @@ export function scheduledDoses(medicine, date) {
   return rows;
 }
 
+const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** '' si es hoy; si no, "Mañana", "Ayer" o "Miércoles 16". */
+function dayLabel(dateTime, now) {
+  const day = String(dateTime || '').slice(0, 10);
+  const dayFromToday = days => {
+    const date = new Date(now);
+    date.setDate(date.getDate() + days);
+    return dateKey(date);
+  };
+  if (!day || day === dayFromToday(0)) return '';
+  if (day === dayFromToday(1)) return 'Mañana';
+  if (day === dayFromToday(-1)) return 'Ayer';
+  const date = new Date(`${day}T12:00:00`);
+  return `${capitalize(date.toLocaleDateString('es-CO', { weekday: 'long' }))} ${date.getDate()}`;
+}
+
+/** "5:20 p. m.", "Mañana, 6:00 a. m." o "Mañana, desayuno". Con comida, la hora es solo de referencia. */
+export function nextDoseLabel({ dateTime, mealMoment }, now = new Date()) {
+  const day = dayLabel(dateTime, now);
+  const moment = mealMoment ? mealLabel(mealMoment) : clockFromLocalDateTime(dateTime);
+  if (!day) return moment;
+  return `${day}, ${mealMoment ? moment.toLowerCase() : moment}`;
+}
+
+/** Lo que se muestra como hora de la medicina: su próxima toma. */
+function treatmentTime(step, now) {
+  // Un backend anterior no manda `nextDose`: queda la primera hora del día.
+  if (step?.nextDose === undefined) return clockLabel(step?.hours, step?.mealMoments);
+  if (step.nextDose) return nextDoseLabel(step.nextDose, now);
+  return step.frequency ? capitalize(step.frequency) : 'Sin hora fija';
+}
+
 /** Solo hay dos dibujos: cápsula para CAPSULE y tableta para el resto. */
 export function imageKind(form) {
   return form === 'CAPSULE' ? 'capsule' : 'tablet';
 }
 
 /** Paso de `GET /medicines`. `pictureFor` recibe la forma y devuelve la imagen. */
-export function medicineFromStep(step, pictureFor) {
+export function medicineFromStep(step, pictureFor, now = new Date()) {
   return {
     id: step?.medicineId || '',
     name: step?.name || '',
     dose: step?.dose || '',
     strength: step?.strength || '',
-    time: clockLabel(step?.hours, step?.mealMoments),
+    time: treatmentTime(step, now),
+    nextDose: step?.nextDose,
     // El horario completo: la lista de tomas de hoy necesita todas las horas, no solo la primera.
     hours: Array.isArray(step?.hours) ? step.hours : [],
     mealMoments: Array.isArray(step?.mealMoments) ? step.mealMoments : [],

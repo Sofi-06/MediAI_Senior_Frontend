@@ -490,7 +490,7 @@
   box-shadow: none;
 }
 
-:root[data-a11y-theme]:not([data-a11y-theme="default"]) :is(.segmented,.segmented button,.history-ranges button,.medicine-filter select,.today-dose-image,.next-dose-symbol,.today-dose-time,.account-trigger,.account-avatar,.example-phone-badge,.recent-status,:where(.dose-recorded .button:disabled),.history-entry-status,.stat-icon,.a11y-panel-header,.auth-form-error,.profile-form-error) {
+:root[data-a11y-theme]:not([data-a11y-theme="default"]) :is(.segmented,.segmented button,.history-ranges button,.medicine-filter select,.today-dose-image,.next-dose-symbol,.first-dose-symbol,.first-dose-time input,.today-dose-time,.account-trigger,.account-avatar,.example-phone-badge,.recent-status,:where(.dose-recorded .button:disabled),.history-entry-status,.stat-icon,.a11y-panel-header,.auth-form-error,.profile-form-error) {
   background: var(--a11y-field);
   color: var(--a11y-ink);
   border-color: var(--a11y-border);

@@ -3,6 +3,7 @@ import { DocumentArt, TrashArt } from '../components/illustrations';
 import { Icon, Button } from '../components/ui';
 import CameraView from '../components/prescription/CameraView';
 import ConfirmationCard from '../components/prescription/ConfirmationCard';
+import FirstDoseCard from '../components/prescription/FirstDoseCard';
 import { isBackendReady } from '../services/backend';
 export default function PrescriptionPage({
   medicines,
@@ -19,7 +20,7 @@ export default function PrescriptionPage({
   setNotice
 }) {
   const isCamera = readStep === 'camera';
-  const confirmCard = <ConfirmationCard medicines={medicines} phrases={reading?.phrases || []} readMedicines={reading?.medicines || []} question={Boolean(reading?.question)} onConfirm={() => onConfirmReading(reading?.question ? 'YES' : null)} onReject={() => onConfirmReading('NO')} onRetry={reviewAgain} />;
+  const confirmCard = reading?.asksFirstDose ? <FirstDoseCard phrases={reading.phrases} onConfirm={firstDoseAt => onConfirmReading(reading.answer, firstDoseAt)} /> : <ConfirmationCard medicines={medicines} phrases={reading?.phrases || []} readMedicines={reading?.medicines || []} question={Boolean(reading?.question)} onConfirm={() => onConfirmReading(reading?.question ? 'YES' : null)} onReject={() => onConfirmReading('NO')} onRetry={reviewAgain} />;
   // Con el backend conectado el motivo lo dice la respuesta; sin él, la tarjeta sigue siendo de demostración.
   const failureText = reading?.phrases?.length
     ? reading.phrases.join(' ')

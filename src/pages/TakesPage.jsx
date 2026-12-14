@@ -23,6 +23,9 @@ export default function TakesPage({
   // Una toma por cada hora del día: la misma medicina puede tocar varias veces.
   const recorded = takes.filter(take => take.status === 'taken').length;
   const openTake = takes.find(take => take.status === 'open') || null;
+  // Sin tomas hoy puede quedar una para otro día: no es lo mismo que no tener hora fija.
+  const upcoming = medicines.filter(med => med.nextDose)
+    .sort((a, b) => a.nextDose.dateTime.localeCompare(b.nextDose.dateTime))[0];
   return <div className="takes-page-content">
     <Header title="Tomas" subtitle="Aquí puedes ver tus medicamentos y las horas de hoy." icon="calendar" />
     <div className="takes-layout"><div className="takes-main-column">
@@ -41,7 +44,7 @@ export default function TakesPage({
           const label = taken ? `${take.name}: toma registrada` : open ? `Marcar como tomada: ${take.name}, ${take.time}` : missed ? `${take.name}: la toma de las ${take.time} quedó sin registro` : `${take.name}: toma de las ${take.time}, todavía no es la hora`;
           return <article className={`today-dose-card ${taken ? 'dose-recorded' : ''}`} key={`${take.id}|${take.dateTime}`}><span className="today-dose-image"><MedicineImage medicine={take} /></span><div className="today-dose-name"><h3>{take.name}</h3><p>{take.dose}{take.strength ? ` (${take.strength})` : ''}</p></div><span className="today-dose-time"><Icon name="clock" size={25} />{take.time}</span><div className="today-dose-actions"><Button icon="check" secondary={!open} disabled={!open} aria-label={label} onClick={() => onTaken(take)}>{text}</Button><button className="dose-history-link icon-button" onClick={() => onHistory(take.id)} aria-label={`Ver historial de ${take.name}`} title={`Historial de ${take.name}`}><Icon name="history" size={21} /></button></div>{missed && <p className="today-dose-note">{`La toma de las ${take.time} quedó sin registro. Pasó más de una hora y ya no se puede marcar.`}</p>}</article>;
         })}</div>
-        </> : <p className="today-dose-empty">Tus medicamentos no tienen una hora fija. Sigue las indicaciones de tu fórmula.</p>}
+        </> : <p className="today-dose-empty">{upcoming ? `Hoy no tienes tomas. Próxima toma de ${upcoming.name}: ${upcoming.time}` : 'Tus medicamentos no tienen una hora fija. Sigue las indicaciones de tu fórmula.'}</p>}
       </>}
     </div><aside className="takes-side-column"><section className="takes-summary-card"><img src={bottle} alt="" /><h2>Mis medicamentos</h2><p>{medicines.length ? `Tienes ${medicines.length} ${medicines.length === 1 ? 'medicamento registrado' : 'medicamentos registrados'}.` : 'Aún no tienes medicamentos registrados.'}</p><Button secondary onClick={() => onNavigate('medicines')}>Ver todos<Icon name="arrow" size={23} /></Button></section><section className="takes-help-card"><h2><span><Icon name="headset" size={32} /></span>Escuchar ayuda</h2><p>Reproduce las instrucciones en voz.</p><Button secondary icon="sound" onClick={onSpeak}>Escuchar</Button></section></aside></div>
   </div>;
