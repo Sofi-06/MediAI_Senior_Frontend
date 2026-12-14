@@ -1,37 +1,47 @@
-# React + Vite
+# MediAI Senior — frontend
 
-## MediAI Senior
+Interfaz web de MediAI Senior: la persona le toma una foto a su fórmula médica, confirma lo que la app leyó y desde ahí ve qué medicamento le toca, con letra grande y voz. Está pensada para adultos mayores y para quien lee con dificultad o tiene baja visión.
 
-Interfaz adaptable a escritorio y móvil. Las imágenes y recursos de marca están organizados en `src/assets`.
+- **Demo en línea:** https://mediai-senior-frontend.amplify.app
+- **Backend (API en Java):** https://github.com/brittanypallasco2003/MediAI_Senior_Backend
+- **Repositorio padre:** https://github.com/brittanypallasco2003/MediAI_Senior
+
+## Qué hace
+
+1. La persona entra con su correo y su contraseña.
+2. Toma o sube la foto de la fórmula. La imagen se convierte a JPEG de menos de 3,5 MB y se sube directo a S3 con una URL firmada.
+3. La app muestra lo que se leyó —medicamento y dosis— y pregunta si está bien.
+4. Si la fórmula trae frecuencia, pregunta cuándo es la primera toma.
+5. Ya confirmada, la lista muestra un medicamento por pantalla con la hora de la próxima toma, y lo lee en voz alta.
+6. La persona marca "Ya me la tomé" y puede consultar el historial de tomas de los últimos 30 días.
+
+## Servicios de AWS que usa
+
+| Servicio | Para qué |
+|---|---|
+| **AWS Amplify Hosting** | Publica esta interfaz: compila la rama `dev` y sirve la URL del demo |
+| **Amazon Cognito** | Inicio de sesión con correo y contraseña, a través de la librería `aws-amplify`; entrega el token que pide la API |
+| **Amazon S3** | Guarda la foto de la fórmula, que se sube directo con una URL prefirmada |
+| **API Gateway + Lambda** | La API que consume el front; su definición está en el repositorio del backend |
+
+DynamoDB, Bedrock y Polly los usa el **backend**, no este repositorio: guardar medicamentos y tomas, leer la foto y generar el audio.
+
+## Cómo correr en local
 
 ```sh
 npm install
-npm run dev
+npm run dev          # http://localhost:5173
 ```
 
-Las rutas disponibles son `/` (presentación), `/inicio`, `/iniciar-sesion`, `/registrarse`, `/olvide-contrasena`, `/medicamentos`, `/ahora`, `/tomas`, `/perfil` y `/leer-formula`. La presentación da paso al acceso. La navegación también funciona con los botones de atrás y adelante del navegador.
+Sin configuración extra la app funciona con datos de ejemplo: usuario `carmen` y contraseña `Mediai123`, o el botón **Usar datos de prueba**.
 
-El acceso usa **usuario y contraseña**. Para probarlo, usa el usuario **carmen** y la contraseña inicial **Mediai123**, o pulsa **Usar datos de prueba**. El registro permite crear una cuenta ficticia con usuario, correo y contraseña confirmada. El usuario admite de 3 a 30 letras, números, puntos, guiones o guiones bajos; la contraseña requiere al menos 8 caracteres, una letra y un número. Los campos muestran errores asociados, enfocan el primer dato por corregir y permiten mostrar u ocultar las contraseñas.
+Para conectarla al backend desplegado, copia `.env.example` como `.env.local` y completa cada valor con las salidas del despliegue (la tabla está en "Conectar con el backend").
 
-Las pantallas de acceso ajustan el logo, los espacios y las acciones según el alto disponible para evitar desplazamiento vertical en escritorio y en móviles habituales. En pantallas muy pequeñas o cuando los mensajes de validación lo requieren, el contenido puede crecer para mantener todos los controles accesibles. Las curvas menta superior e inferior usan capas y degradados exclusivos del acceso.
+Verificación: `npm run lint` y `npm run build`.
 
-La recuperación acepta el correo **carmen@ejemplo.com** o el de una cuenta creada durante la demostración. No envía correos: muestra una acción explícita para probar el cambio de contraseña en la misma página. Las solicitudes de prueba vencen a los 15 minutos y se usan una sola vez. La nueva contraseña sirve para el siguiente inicio de sesión y reemplaza la anterior hasta recargar la página.
+## Pantallas
 
-**Alcance de la demostración:** `src/services/authDemo.js` conserva las cuentas y los resúmenes SHA-256 de las contraseñas únicamente en memoria, sin escribir credenciales en `localStorage` ni `sessionStorage`. Al recargar se restablece la cuenta de ejemplo. Esta simulación no autentica contra un servidor, no protege rutas y no separa datos por cuenta: todas las cuentas abren el mismo contenido de ejemplo. Para producción hay que conectar un backend de autenticación, sesiones y recuperación por correo. La demostración requiere HTTPS o localhost para Web Crypto.
-
-Los medicamentos son datos de ejemplo. Las tomas se conservan en `localStorage` en este navegador. El historial está disponible desde Inicio, Perfil y cada medicamento. `/tomas?vista=historial` abre el historial completo; agregar `&medicamento=omeprazol` lo filtra por medicamento. Las notificaciones y recordatorios quedan fuera de esta versión.
-
-El historial incluye 105 registros sintéticos de los 35 días anteriores, con tomas registradas y omitidas. Los filtros de **7 días**, **14 días** y **1 mes (30 días)** incluyen el día actual; `periodo=7`, `14` o `30` conserva el rango en la URL. Los resultados se agrupan por fecha y permiten cargar más días. Los registros del usuario tienen prioridad sobre un ejemplo del mismo medicamento y fecha.
-
-El perfil muestra información personal con correo electrónico, las tres tomas registradas más recientes y una tarjeta «Acerca de la app». En escritorio, información e historial ocupan la columna izquierda y la presentación de la app ocupa la derecha; en celular las tarjetas se apilan y la ilustración se oculta. El botón «Guardar cambios» ocupa todo el ancho y conserva el correo y la foto de hasta 2 MB en `localStorage` (`mediai-perfil`). El correo es un dato local del perfil: no cambia las credenciales de acceso. Los perfiles guardados anteriormente conservan sus otros datos y reciben un correo inicial ficticio si aún no tienen uno. Los campos de formulario en móvil mantienen al menos 16 px para evitar que el navegador amplíe la pantalla al escribir.
-
-En escritorio, la cabecera común de Inicio, Tomas, Perfil, Medicamentos, la toma actual y la lectura de fórmulas muestra el acceso al historial y el menú de cuenta, con la misma identidad en todas las pantallas. Los nombres o correos largos se recortan visualmente para evitar desbordamientos.
-
-En celular, el menú de cuenta de la cabecera permite abrir el perfil, consultar el historial y cerrar sesión desde cualquier pantalla principal y desde la cámara. Se cierra con Escape, al tocar fuera o al navegar. El favicon utiliza el símbolo original ampliado sobre un círculo blanco, con versiones SVG, PNG de 192 px e icono de inicio para iOS de 180 px.
-
-La captura tiene una vista de cámara con encuadre, galería, disparador y flash cuando el dispositivo lo permite. Usa `getUserMedia` en HTTPS o localhost y libera la cámara al salir. Si la cámara no está disponible, muestra una fórmula claramente identificada como ejemplo. También admite seleccionar o arrastrar imágenes JPG, PNG y WebP de hasta 10 MB. Las imágenes se muestran mediante una URL local temporal, que se libera al salir de la revisión; no se envían ni se guardan. La lectura automática requiere conectar un servicio del backend. El botón **Probar con una fórmula de ejemplo** recorre lectura, confirmación y eliminación sin atribuir datos simulados a una foto seleccionada. Las fotos reales llevan a la pantalla de error mientras no exista ese servicio.
-
-Verificación: `npm run lint` y `npm run build`. El hosting de producción debe reenviar las rutas de la aplicación a `index.html`.
+`/` (presentación), `/inicio`, `/iniciar-sesion`, `/registrarse`, `/olvide-contrasena`, `/medicamentos`, `/ahora`, `/tomas`, `/perfil` y `/leer-formula`. La presentación da paso al acceso y la navegación funciona también con los botones de atrás y adelante del navegador.
 
 ## Conectar con el backend
 
@@ -103,18 +113,3 @@ El icono de **Accesibilidad** aparece junto al menú de cuenta en la cabecera m�
 El panel usa un diálogo nativo, mantiene el foco dentro, admite **Escape** y devuelve el foco al botón que lo abrió. Con letra grande se permite que el contenido crezca y se desplace para mantener las acciones accesibles. El botón móvil de **Volver** incluye texto, una flecha más gruesa y una zona de al menos 48 px de alto. `main.jsx` carga `styles/accessibility.css` después de los estilos de las páginas para aplicar las preferencias.
 
 **Leer toda la página** usa la síntesis de voz del navegador, da preferencia a una voz en español y recorre el contenido renderizado de la página actual, incluido el que está más abajo. Omite elementos ocultos, controles de accesibilidad y contraseñas incluso cuando se muestran como texto. El panel se cierra al iniciar y aparecen controles de **Pausar, Continuar y Detener** dentro del contenido, sin superponerlo. Permite velocidad **Pausada, Normal o Más rápida**; el ajuste se aplica a los siguientes fragmentos. La lectura termina al completar la página o se detiene al navegar, cambiar de vista o actualizar los datos. No inicia audio automáticamente. Si la API o la voz no están disponibles, se informa en pantalla. El botón **Escuchar** de Tomas utiliza el mismo lector de página.
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
