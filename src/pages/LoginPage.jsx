@@ -122,8 +122,14 @@ export default function LoginPage({ mode = 'login', contentRef, navigate, onLogi
     setFormError('');
     try {
       if (view === 'login') {
-        if (backendReady) await login({ email: values.email, password: values.password });
-        else await loginDemo(values);
+        if (backendReady) {
+          await login({ email: values.email, password: values.password });
+          // Se arranca la app de nuevo para que las primeras llamadas ya lleven el token:
+          // sin esto hay que recargar a mano después de entrar.
+          window.location.assign(paths.home);
+          return;
+        }
+        await loginDemo(values);
         onLogin();
       } else if (view === 'register') {
         if (backendReady) {
