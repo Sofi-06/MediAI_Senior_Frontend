@@ -54,7 +54,7 @@ export default function PrescriptionPage({
               <button className="example-link" onClick={exampleFormula}>Probar con una fórmula de ejemplo</button>
             </section><div className="desktop-confirm desktop-only">{confirmCard}</div></div>
           </>}
-          {isCamera && <CameraView onBack={() => setReadStep('upload')} onPhoto={selectPhoto} onGallery={() => fileRef.current?.click()} onExample={exampleFormula} onNotice={setNotice} />}
+          {isCamera && <CameraView onBack={() => setReadStep('upload')} onPhoto={selectPhoto} onGallery={() => fileRef.current?.click()} onExample={exampleFormula} onNotice={setNotice} onNavigate={navigate} />}
           {readStep === 'processing' && <section className="processing-card" role="status"><img src={scanner} alt="" /><h1>Estamos leyendo<br />tu fórmula...</h1><div className="processing-steps"><div><span className="check-circle checked"><Icon name="check" size={20} /></span>Analizando imagen</div><div><span className={`check-circle ${example ? 'checked' : ''}`}>{example && <Icon name="check" size={20} />}</span>{example ? 'Identificando medicamentos' : 'Preparando imagen'}</div><div><span className="check-circle spinner" />Preparando instrucciones</div></div>{!example && !isBackendReady() && <small>Demostración: la lectura automática aún no está conectada.</small>}</section>}
           {readStep === 'confirm' && confirmCard}
           {readStep === 'deleted' && <section className="flow-card deleted-card"><TrashArt /><h1>Tu foto fue<br />eliminada</h1><p>Por tu seguridad, la imagen de la fórmula se borra automáticamente después de procesarla.</p><div className="flow-buttons"><Button onClick={() => navigate('medicines')}>Continuar</Button></div></section>}

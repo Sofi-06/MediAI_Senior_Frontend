@@ -4,6 +4,7 @@ export default function Icon({
   ...props
 }) {
   const shapes = {
+    menu: <path d="M4 6h16M4 12h16M4 18h16" />,
     flash: <path d="m13 2-7 12h6l-1 8 7-13h-6Z" fill="currentColor" stroke="none" />,
     image: <><rect x="2" y="3" width="20" height="18" rx="3" /><circle cx="8" cy="9" r="2" /><path d="m3 18 5-5 4 4 4-7 6 8" /></>,
     medicines: <><rect x="7" y="2" width="10" height="4" rx="1" /><path d="M8 6v3l-3 3v9h14v-9l-3-3V6M9 15h6m-3-3v6" /></>,

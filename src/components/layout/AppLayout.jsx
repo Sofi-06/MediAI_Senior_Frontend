@@ -4,6 +4,7 @@ import Navbar from './Navbar';
 import Sidebar from './Sidebar';
 import AccessibilityButton from '../accessibility/AccessibilityButton';
 import PageReaderControls from '../accessibility/PageReaderControls';
+import MobileAccountMenu from './MobileAccountMenu';
 export default function AppLayout({
   page,
   readStep,
@@ -24,7 +25,7 @@ export default function AppLayout({
         {page !== 'home' && !isCamera && <button className="mobile-back" onClick={onBack}><Icon name="arrowLeft" size={25} strokeWidth={2.6} /><span>Volver</span></button>}
         {!isCamera && <div className="mobile-tools">
           <AccessibilityButton />
-          <button type="button" className="mobile-history icon-button" aria-label="Ver historial de tomas" title="Historial de tomas" onClick={() => onNavigate('takes', null, true)}><Icon name="history" size={27} /></button>
+          <MobileAccountMenu onNavigate={onNavigate} />
         </div>}
         {page !== 'home' && !isCamera && <PageReaderControls />}
         {children}

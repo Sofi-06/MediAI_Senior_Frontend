@@ -156,8 +156,7 @@ export default function useAppState() {
     if (preview) URL.revokeObjectURL(preview);
   }, [preview]);
   function navigate(destination, medId = null, showHistory = false) {
-    // Salir del perfil con "Cerrar sesión" pasa por aquí: si hay sesión de Cognito, se cierra.
-    if (destination === 'login' && backendReady) logout();
+    if (destination === 'login') logout();
     setSelectedId(medId);
     setPage(destination);
     setHistory(showHistory);

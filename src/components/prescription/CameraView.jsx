@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from '../ui/Icon';
 import AccessibilityButton from '../accessibility/AccessibilityButton';
 import PageReaderControls from '../accessibility/PageReaderControls';
+import MobileAccountMenu from '../layout/MobileAccountMenu';
 export default function CameraView({
   onBack,
   onPhoto,
   onGallery,
   onExample,
-  onNotice
+  onNotice,
+  onNavigate
 }) {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
@@ -81,7 +83,7 @@ export default function CameraView({
   }
   return <section className={`camera-view ${available ? 'camera-live' : 'camera-example'}`} aria-label="Cámara para leer fórmula">
     <video ref={videoRef} autoPlay playsInline muted aria-label="Vista de la cámara" />
-    <div className="camera-top"><button className="icon-button" onClick={onBack} aria-label="Volver a leer fórmula"><Icon name="back" size={29} /></button><AccessibilityButton /><button className={`icon-button ${torch ? 'torch-on' : ''}`} onClick={toggleTorch} aria-label="Activar o desactivar flash"><Icon name="flash" size={26} /></button></div>
+    <div className="camera-top"><button className="icon-button" onClick={onBack} aria-label="Volver a leer fórmula"><Icon name="back" size={29} /></button><AccessibilityButton /><button className={`icon-button ${torch ? 'torch-on' : ''}`} onClick={toggleTorch} aria-label="Activar o desactivar flash"><Icon name="flash" size={26} /></button><MobileAccountMenu onNavigate={onNavigate} /></div>
     <PageReaderControls />
     <p className="camera-guide">Coloca toda la fórmula<br />dentro del recuadro</p>
     <div className="camera-frame"><i /><i /><i /><i />{!available && <div className="example-paper"><strong>FÓRMULA MÉDICA</strong><p>Acetaminofén 500 mg.<br />1 tableta 8:00 a. m.</p><p>Omeprazol 20 mg.<br />1 cápsula 2:00 p. m.</p><p>Losartán 50 mg.<br />1 tableta 8:00 p. m.</p><span>Fórmula de ejemplo</span></div>}</div>

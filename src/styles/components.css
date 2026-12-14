@@ -611,6 +611,47 @@
   color: #007850;
 }
 
+.mobile-account-menu {
+  position: relative;
+}
+
+.mobile-account-trigger {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #8ac5aa;
+  background: #e1f4ea;
+  color: #006a44;
+}
+
+.mobile-account-dropdown {
+  width: min(272px,calc(100vw - 34px));
+  padding: 8px;
+  color: var(--ink);
+}
+
+.mobile-account-dropdown > p {
+  margin: 8px 12px;
+  font-size: calc(16px * var(--a11y-text-scale,1));
+  font-weight: 700;
+}
+
+.mobile-account-dropdown > button {
+  min-height: 52px;
+  padding: 12px;
+  font-size: calc(17px * var(--a11y-text-scale,1));
+  line-height: 1.4;
+}
+
+.mobile-account-dropdown > .mobile-account-logout {
+  margin-top: 6px;
+  border-top: 1px solid #d5e8df;
+  border-radius: 0 0 10px 10px;
+}
+
+.camera-top .mobile-account-menu > .mobile-account-trigger {
+  color: #006a44;
+}
+
 @media(min-width:761px) and (max-width:1350px) {
   .detail-page-heading h1 {
     font-size: calc((36px - 2pt) * var(--a11y-text-scale,1));
