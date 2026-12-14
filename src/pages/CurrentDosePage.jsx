@@ -12,6 +12,9 @@ export default function CurrentDosePage({
   return <><h1 className="screen-title">¿Qué me toca ahora?</h1><section className="dose-card">{state === 'now' ? <>
           <div className="dose-art"><MedicineImage medicine={current} /></div><h2>{current.name}</h2><p>{current.dose}</p><span className="dose-time"><Icon name="clock" size={25} /> Ahora: {current.time}</span>
           <div className="dose-buttons"><Button icon="check" disabled={done(current)} onClick={() => markTaken(current)}>{done(current) ? 'Toma registrada' : 'Ya lo tomé'}</Button><Button secondary icon="history" onClick={() => openHistory(current.id)}>Ver historial</Button></div>
+        </> : state === 'next' ? <>
+          <div className="dose-art"><MedicineImage medicine={current} /></div><h2>{current.name}</h2><p>{current.dose}</p><span className="dose-time"><Icon name="clock" size={25} /> Próxima toma: {current.time}</span><p>Todavía no es la hora de esta toma. Ya registraste las anteriores de hoy.</p>
+          <div className="dose-buttons"><Button icon="calendar" onClick={() => navigate('takes')}>Ver mis tomas</Button><Button secondary icon="history" onClick={() => openHistory(current.id)}>Ver historial</Button></div>
         </> : state === 'pending' ? <>
           <div className="dose-art"><MedicineImage medicine={current} /></div><h2>{current.name}</h2><p>{current.dose}</p><span className="dose-time"><Icon name="clock" size={25} /> {current.time} · sin registrar</span><p>La hora de esta toma ya pasó y no quedó registrada.</p>
           <div className="dose-buttons"><Button icon="calendar" onClick={() => navigate('takes')}>Ver mis tomas</Button><Button secondary icon="history" onClick={() => openHistory(current.id)}>Ver historial</Button></div>
