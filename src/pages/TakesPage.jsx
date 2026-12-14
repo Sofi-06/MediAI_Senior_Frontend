@@ -10,6 +10,7 @@ export default function TakesPage({
   days,
   selectedId,
   next,
+  closedTakes = [],
   done,
   onTaken,
   onViewChange,
@@ -29,7 +30,11 @@ export default function TakesPage({
         <div className="today-progress"><span><strong>{medicines.filter(done).length} de {medicines.length}</strong> tomas registradas</span><div role="progressbar" aria-label="Tomas registradas hoy" aria-valuenow={medicines.filter(done).length} aria-valuemin={0} aria-valuemax={medicines.length}><span style={{
                 width: `${medicines.length ? medicines.filter(done).length / medicines.length * 100 : 0}%`
               }} /></div></div>
-        <div className="today-dose-list">{medicines.map(med => <article className={`today-dose-card ${done(med) ? 'dose-recorded' : ''}`} key={med.id}><span className="today-dose-image"><MedicineImage medicine={med} /></span><div className="today-dose-name"><h3>{med.name}</h3><p>{med.dose}{med.strength ? ` (${med.strength})` : ''}</p></div><span className="today-dose-time"><Icon name="clock" size={25} />{med.time}</span><div className="today-dose-actions"><Button icon="check" secondary={med.id !== next?.id && !done(med)} disabled={done(med)} aria-label={done(med) ? `${med.name}: toma registrada` : `Marcar como tomada: ${med.name}`} onClick={() => onTaken(med)}>{done(med) ? 'Tomada' : 'Marcar como tomada'}</Button><button className="dose-history-link icon-button" onClick={() => onHistory(med.id)} aria-label={`Ver historial de ${med.name}`} title={`Historial de ${med.name}`}><Icon name="history" size={21} /></button></div></article>)}</div>
+        <div className="today-dose-list">{medicines.map(med => {
+          // Una toma cuya ventana ya cerró no se puede marcar: el servidor la rechaza.
+          const closed = closedTakes.find(take => take.id === med.id);
+          return <article className={`today-dose-card ${done(med) ? 'dose-recorded' : ''}`} key={med.id}><span className="today-dose-image"><MedicineImage medicine={med} /></span><div className="today-dose-name"><h3>{med.name}</h3><p>{med.dose}{med.strength ? ` (${med.strength})` : ''}</p></div><span className="today-dose-time"><Icon name="clock" size={25} />{med.time}</span><div className="today-dose-actions"><Button icon="check" secondary={Boolean(closed) || med.id !== next?.id && !done(med)} disabled={done(med) || Boolean(closed)} aria-label={closed ? `${med.name}: la toma de las ${closed.time} ya no se puede marcar` : done(med) ? `${med.name}: toma registrada` : `Marcar como tomada: ${med.name}`} onClick={() => onTaken(med)}>{done(med) ? 'Tomada' : closed ? 'Fuera de hora' : 'Marcar como tomada'}</Button><button className="dose-history-link icon-button" onClick={() => onHistory(med.id)} aria-label={`Ver historial de ${med.name}`} title={`Historial de ${med.name}`}><Icon name="history" size={21} /></button></div>{closed && <p className="today-dose-note">La toma de las {closed.time} quedó sin registro. Pasó más de una hora y ya no se puede marcar.</p>}</article>;
+        })}</div>
       </>}
     </div><aside className="takes-side-column"><section className="takes-summary-card"><img src={bottle} alt="" /><h2>Mis medicamentos</h2><p>{medicines.length ? `Tienes ${medicines.length} ${medicines.length === 1 ? 'medicamento registrado' : 'medicamentos registrados'}.` : 'Aún no tienes medicamentos registrados.'}</p><Button secondary onClick={() => onNavigate('medicines')}>Ver todos<Icon name="arrow" size={23} /></Button></section><section className="takes-help-card"><h2><span><Icon name="headset" size={32} /></span>Escuchar ayuda</h2><p>Reproduce las instrucciones en voz.</p><Button secondary icon="sound" onClick={onSpeak}>Escuchar</Button></section></aside></div>
   </div>;
