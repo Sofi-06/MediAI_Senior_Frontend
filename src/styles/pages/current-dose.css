@@ -4,6 +4,18 @@
   text-align: center;
 }
 
+/* "¿Qué me toca ahora?" se centra en el alto que sobra: el título queda arriba y la tarjeta
+   en el medio. Si el contenido ya llena la pantalla, los márgenes automáticos se cierran solos
+   y todo queda como estaba. */
+.app-shell:not(.camera-mode) .main-content.page-now {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell:not(.camera-mode) .main-content.page-now>.dose-card {
+  margin-block: auto;
+}
+
 .dose-art {
   background: radial-gradient(circle,#e7f8f2,transparent 70%);
   height: 215px;
