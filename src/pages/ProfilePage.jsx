@@ -117,7 +117,6 @@ export default function ProfilePage({
       </div>
       <div className="profile-save-footer"><div>
         {error && <p className="profile-form-error" id="profile-email-error" role="alert">{error}</p>}
-        <span>Los cambios se guardan en este dispositivo.</span>
         <button className="profile-mobile-logout" type="button" onClick={() => onNavigate('login')}><Icon name="logout" size={19} />Cerrar sesión</button>
       </div></div>
     </form>

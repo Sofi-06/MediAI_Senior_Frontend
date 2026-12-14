@@ -4,16 +4,19 @@
   text-align: center;
 }
 
-/* "¿Qué me toca ahora?" se centra en el alto que sobra: el título queda arriba y la tarjeta
-   en el medio. Si el contenido ya llena la pantalla, los márgenes automáticos se cierran solos
-   y todo queda como estaba. */
-.app-shell:not(.camera-mode) .main-content.page-now {
-  display: flex;
-  flex-direction: column;
-}
+@media(min-width:761px) {
+  .app-shell:not(.camera-mode) .main-content.page-now {
+    grid-template-rows: auto minmax(min-content, 1fr);
+    align-content: stretch;
+  }
 
-.app-shell:not(.camera-mode) .main-content.page-now>.dose-card {
-  margin-block: auto;
+  .app-shell:not(.camera-mode) .main-content.page-now>.dose-card {
+    align-self: center;
+  }
+
+  .app-shell:not(.camera-mode) .main-content.page-now:has(>.page-reader-bar) {
+    grid-template-rows: auto auto minmax(min-content, 1fr);
+  }
 }
 
 .dose-art {
@@ -81,6 +84,13 @@
 }
 
 @media(max-width:760px) {
+  .app-shell:not(.camera-mode) .main-content.page-now {
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell:not(.camera-mode) .main-content.page-now>.dose-card {
+    margin-block: auto;
+  }
   .page-now {
     padding-inline: 20px;
   }
