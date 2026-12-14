@@ -2,6 +2,10 @@
   max-width: 790px;
 }
 
+.full-medicine-list:has(.medication-empty-panel) {
+  margin-inline: auto;
+}
+
 .full-medicine-list .medicine-row {
   padding: 23px;
   background: #ffffffb8;
