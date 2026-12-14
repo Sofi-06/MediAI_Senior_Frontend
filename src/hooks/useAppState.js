@@ -25,14 +25,18 @@ export default function useAppState() {
   const [preview, setPreview] = useState(null);
   const [profilePanel, setProfilePanel] = useState(null);
   const [profile, setProfile] = useState(readProfile);
-  const [medicines, setMedicines] = useState(demoMedicines);
+  // Con el backend conectado la lista arranca vacía: la llena GET /medicines.
+  const [medicines, setMedicines] = useState(() => (backendReady ? [] : demoMedicines));
   const [doses, setDoses] = useState([]);
   const [doseMessage, setDoseMessage] = useState('');
   const [apiHistory, setApiHistory] = useState(null);
   const [takenNow, setTakenNow] = useState(() => new Set());
   const [reading, setReading] = useState(null);
   const name = profile.name;
-  const [demoRecords] = useState(generateDemoRecords);
+  // El saludo y los avisos usan el nombre solo si la cuenta tiene uno guardado.
+  const firstName = name ? name.split(' ')[0] : '';
+  // El historial de ejemplo es solo para la demostración sin servidor.
+  const [demoRecords] = useState(() => (backendReady ? [] : generateDemoRecords()));
   const [historyDays, setHistoryDays] = useState(readHistoryDays);
   const [selectedId, setSelectedId] = useState(() => new URLSearchParams(window.location.search).get('medicamento'));
   const fileRef = useRef(null);
@@ -96,9 +100,9 @@ export default function useAppState() {
     async function load() {
       try {
         const steps = await loadTreatment(pictureFor);
-        // Mientras GET /medicines no mande el nombre de la medicina, la lista sigue con los datos
-        // de ejemplo: una fila sin nombre no se le puede mostrar a nadie.
-        if (!cancelled && steps.length && steps.every(step => step.name)) setMedicines(steps);
+        // La lista es la del servidor, aunque venga vacía: con el backend conectado no se
+        // rellena con datos de ejemplo.
+        if (!cancelled) setMedicines(steps);
       } catch {
         // Sin respuesta del backend se queda la lista de ejemplo.
       }
@@ -184,7 +188,7 @@ export default function useAppState() {
       try {
         await registerDose(med.id, med.dateTime);
         setTakenNow(value => new Set(value).add(doseKey(med)));
-        setNotice(`${med.name}: toma registrada. ¡Muy bien, ${name.split(' ')[0]}!`);
+        setNotice(`${med.name}: toma registrada.${firstName ? ` ¡Muy bien, ${firstName}!` : ''}`);
         await refreshDoses();
         refreshHistory();
       } catch (error) {
@@ -200,7 +204,7 @@ export default function useAppState() {
     setRecords(updated);
     try {
       persistRecords(updated);
-      setNotice(`${med.name}: toma registrada. ¡Muy bien, ${name.split(' ')[0]}!`);
+      setNotice(`${med.name}: toma registrada.${firstName ? ` ¡Muy bien, ${firstName}!` : ''}`);
     } catch {
       setNotice('La toma se registró para esta sesión. El navegador no permite guardarla.');
     }
