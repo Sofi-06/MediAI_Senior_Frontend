@@ -552,6 +552,9 @@
 .account-trigger>strong {
   font-weight: 650;
   white-space: nowrap;
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .account-avatar {
